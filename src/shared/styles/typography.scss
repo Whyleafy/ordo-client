@@ -1,0 +1,139 @@
+@mixin typography($variant) {
+  $token: map-get($typography, $variant);
+
+  font-size: map-get($token, size);
+  line-height: map-get($token, line-height);
+  font-weight: map-get($token, weight);
+}
+
+$typography: (
+  /* display */
+  display-xl: (
+    size: 64px,
+    line-height: 102px,
+    weight: 700
+  ),
+  display-lg: (
+    size: 48px,
+    line-height: 78px,
+    weight: 700
+  ),
+  display-md: (
+    size: 40px,
+    line-height: 64px,
+    weight: 700
+  ),
+  display-sm: (
+    size: 32px,
+    line-height: 52px,
+    weight: 700
+  ),
+
+  /* headline */
+  headline-lg: (
+    size: 32px,
+    line-height: 52px,
+    weight: 400
+  ),
+  headline-md: (
+    size: 28px,
+    line-height: 46px,
+    weight: 400
+  ),
+  headline-sm: (
+    size: 22px,
+    line-height: 36px,
+    weight: 400
+  ),
+  headline-xs: (
+    size: 16px,
+    line-height: 26px,
+    weight: 400
+  ),
+
+  /* title */
+  title-lg: (
+    size: 32px,
+    line-height: 52px,
+    weight: 600
+  ),
+  title-md: (
+    size: 24px,
+    line-height: 44px,
+    weight: 600
+  ),
+  title-sm: (
+    size: 20px,
+    line-height: 36px,
+    weight: 600
+  ),
+  title-xs: (
+    size: 18px,
+    line-height: 32px,
+    weight: 600
+  ),
+  title-2xs: (
+    size: 16px,
+    line-height: 30px,
+    weight: 600
+  ),
+  title-3xs: (
+    size: 14px,
+    line-height: 26px,
+    weight: 600
+  ),
+
+  /* label */
+  label-lg: (
+    size: 24px,
+    line-height: 44px,
+    weight: 700
+  ),
+  label-md: (
+    size: 20px,
+    line-height: 36px,
+    weight: 700
+  ),
+  label-sm: (
+    size: 16px,
+    line-height: 28px,
+    weight: 700
+  ),
+  label-xs: (
+    size: 14px,
+    line-height: 26px,
+    weight: 700
+  ),
+  label-2xs: (
+    size: 12px,
+    line-height: 22px,
+    weight: 700
+  ),
+
+    //   body
+  body-lg: (
+    size: 20px,
+    line-height: 36px,
+    weight: 400
+  ),
+  body-md: (
+    size: 16px,
+    line-height: 28px,
+    weight: 400
+  ),
+  body-sm: (
+    size: 14px,
+    line-height: 24px,
+    weight: 400
+  ),
+  body-xs: (
+    size: 12px,
+    line-height: 22px,
+    weight: 400
+  ),
+  body-2xs: (
+    size: 10px,
+    line-height: 18px,
+    weight: 400
+  )
+);

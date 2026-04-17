@@ -1,0 +1,25 @@
+.primary {
+  --background-color: var(--primary-500);
+  --text-color: var(--neutral-0);
+  --background-hover-color: var(--primary-600);
+}
+
+.secondary {
+  --background-color: transparent;
+  outline: 1px solid var(--primary-500);
+  --text-color: var(--primary-500);
+
+  &:hover {
+    color: var(--primary-600);
+    outline: 1px solid var(--primary-600);
+  }
+}
+
+.tertiary {
+}
+
+.neutral {
+}
+
+.neutral-text {
+}

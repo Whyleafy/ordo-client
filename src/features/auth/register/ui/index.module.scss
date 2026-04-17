@@ -1,0 +1,38 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 1rem;
+
+  .inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block: 1.5rem;
+
+    .link {
+      text-decoration: none;
+      color: var(--primary-500);
+    }
+  }
+
+  .button {
+    padding: 0.5rem 1.5rem;
+  }
+
+  .createAccount {
+    color: var(--neutral-500);
+    text-align: center;
+
+    a {
+      text-decoration: none;
+      color: var(--primary-500);
+    }
+  }
+}

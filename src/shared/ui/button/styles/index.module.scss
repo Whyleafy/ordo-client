@@ -1,0 +1,42 @@
+.button {
+  background-color: var(--background-color);
+  color: var(--text-color);
+
+  padding: var(--padding);
+
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  font-size: var(--font-size-button);
+  gap: 8px;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  font-family: var(--font-inter);
+  border: none;
+  letter-spacing: 0.01px;
+  user-select: none;
+  justify-content: center;
+  text-decoration: none;
+  width: fit-content;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background-color: var(--background-hover-color, var(--background-color));
+  }
+
+  &.fullWidth {
+    width: 100%;
+  }
+
+  .children {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+  }
+}
+@import "variants";
+@import "sizes";
