@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX } from "react";
+import { JSX, useState } from "react";
 import classes from "./index.module.scss";
 import { Button, Checkbox, Input } from "@/shared/ui";
 import { useLogin } from "../model/use-login";
@@ -9,11 +9,14 @@ import Link from "next/link";
 import { Text } from "@/shared/ui";
 import Email from "../../../../../public/icons/mail.svg";
 import Lock from "../../../../../public/icons/lock.svg";
+import LoginIcon from "../../../../../public/icons/login-icon.svg";
 
 const LoginForm = (): JSX.Element => {
+  const [agree, setAgree] = useState(false);
   const { register, handleSubmit, reset } = useForm({
     mode: "onChange",
   });
+  console.log(agree);
 
   const { mutate, isPending } = useLogin();
 
@@ -45,7 +48,7 @@ const LoginForm = (): JSX.Element => {
         />
       </div>
       <div className={classes.actions}>
-        <Checkbox label="Сохранить вход" />
+        <Checkbox label="Сохранить вход" onClick={() => setAgree(!agree)} />
         <Link className={classes.link} href="/reset">
           <Text variant="body-sm">Забыли пароль?</Text>
         </Link>
@@ -53,10 +56,12 @@ const LoginForm = (): JSX.Element => {
       <Button
         className={classes.button}
         textVariant="body-sm"
+        disabled={!agree}
         fullWidth
         size="large"
         type="submit"
       >
+        <LoginIcon />
         Продолжить
       </Button>
 

@@ -1,14 +1,17 @@
 "use client";
 
-import { JSX } from "react";
+import { JSX, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import classes from "./index.module.scss";
 import { Button, Checkbox, Input } from "@/shared/ui";
 import { useRegister } from "..";
 import Link from "next/link";
+import LoginIcon from "../../../../../public/icons/login-icon.svg";
 import { Text } from "@/shared/ui";
 
 const RegisterForm = (): JSX.Element => {
+  const [agree, setAgree] = useState(false);
+
   const { register, handleSubmit, reset } = useForm({
     mode: "onChange",
   });
@@ -20,7 +23,7 @@ const RegisterForm = (): JSX.Element => {
     console.log(data);
   };
   return (
-    <form className={classes.form}>
+    <form className={classes.form} onSubmit={handleSubmit(onSubmit)}>
       <div className={classes.inputs}>
         <Input
           className={classes.input}
@@ -56,7 +59,10 @@ const RegisterForm = (): JSX.Element => {
         />
       </div>
       <div className={classes.actions}>
-        <Checkbox label="Согласен с условиями пользования" />
+        <Checkbox
+          label="Согласен с условиями пользования"
+          onClick={() => setAgree(!agree)}
+        />
         <Link className={classes.link} href="/reset">
           <Text variant="body-sm">Забыли пароль?</Text>
         </Link>
@@ -65,9 +71,11 @@ const RegisterForm = (): JSX.Element => {
         className={classes.button}
         textVariant="body-sm"
         fullWidth
+        disabled={!agree}
         size="large"
         type="submit"
       >
+        <LoginIcon />
         Продолжить
       </Button>
 

@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { PropsWithChildren } from "react";
 
 import { meQueryOptions } from "@/features/auth/session/model/me-query-options";
+import { Toaster } from "sonner";
 
 function MeBootstrap() {
   useQuery(meQueryOptions);
@@ -47,6 +48,7 @@ export function Providers({ children }: PropsWithChildren) {
   return (
     <PersistQueryClientProvider client={client} persistOptions={{ persister }}>
       <MeBootstrap />
+      <Toaster richColors={true} position="top-right" />
       {children}
       <ReactQueryDevtools initialIsOpen={false} />
     </PersistQueryClientProvider>
