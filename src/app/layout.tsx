@@ -1,5 +1,5 @@
 /* eslint-disable react/function-component-definition */
-import { Inter } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 
 import type { Metadata } from "next";
 import type { JSX, ReactNode } from "react";
@@ -10,6 +10,12 @@ const inter = Inter({
   subsets: ["latin", "cyrillic"],
   display: "swap",
   variable: "--font-inter",
+});
+
+const manrope = Manrope({
+  subsets: ["latin", "cyrillic"],
+  display: "swap",
+  variable: "--font-manrope",
 });
 
 export const metadata: Metadata = {

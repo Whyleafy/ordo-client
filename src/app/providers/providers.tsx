@@ -1,7 +1,11 @@
 "use client";
 
 import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
-import { QueryClient, useQuery } from "@tanstack/react-query";
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQuery,
+} from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { useEffect, useMemo, useState } from "react";
@@ -14,6 +18,17 @@ import { Toaster } from "sonner";
 function MeBootstrap() {
   useQuery(meQueryOptions);
   return null;
+}
+
+function AppProviders({ children }: PropsWithChildren) {
+  return (
+    <>
+      <MeBootstrap />
+      <Toaster richColors position="top-right" />
+      {children}
+      <ReactQueryDevtools initialIsOpen={false} />
+    </>
+  );
 }
 
 export function Providers({ children }: PropsWithChildren) {
@@ -43,14 +58,17 @@ export function Providers({ children }: PropsWithChildren) {
     });
   }, [mounted]);
 
-  if (!persister) return null;
+  if (!persister) {
+    return (
+      <QueryClientProvider client={client}>
+        <AppProviders>{children}</AppProviders>
+      </QueryClientProvider>
+    );
+  }
 
   return (
     <PersistQueryClientProvider client={client} persistOptions={{ persister }}>
-      <MeBootstrap />
-      <Toaster richColors={true} position="top-right" />
-      {children}
-      <ReactQueryDevtools initialIsOpen={false} />
+      <AppProviders>{children}</AppProviders>
     </PersistQueryClientProvider>
   );
 }

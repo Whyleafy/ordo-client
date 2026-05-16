@@ -1,21 +1,13 @@
-"use client";
+import type { JSX } from "react";
 
-import { BottomSheet } from "@/shared/ui/bottom-sheet";
-import { NextPage } from "next";
-import { useState } from "react";
+import { WorkspaceBoard } from "@/widgets/workspace/workspace-board";
 
-const Workspace: NextPage = () => {
-  const [isOpen, setIsOpen] = useState(false);
+import classes from "./page.module.scss";
 
+export default function WorkspacePage(): JSX.Element {
   return (
-    <div>
-      <button onClick={() => setIsOpen(true)}>Открыть Bottom Sheet</button>
-
-      <BottomSheet open={isOpen} onClose={() => setIsOpen(false)}>
-        Детка возьми мой поцелуй
-      </BottomSheet>
+    <div className={classes.page}>
+      <WorkspaceBoard />
     </div>
   );
-};
-
-export default Workspace;
+}

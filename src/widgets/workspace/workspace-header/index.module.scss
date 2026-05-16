@@ -1,0 +1,15 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  .userActions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .button {
+      padding: 0.625rem;
+    }
+  }
+}

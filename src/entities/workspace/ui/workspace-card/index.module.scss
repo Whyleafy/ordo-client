@@ -1,0 +1,80 @@
+.card {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 2rem;
+  padding-block: 8px;
+  width: 100%;
+
+  .workspace {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+
+    .name {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      justify-content: center;
+
+      .logo {
+        max-width: 2.5rem;
+        max-height: 2.5rem;
+      }
+    }
+
+    .workspaceLink {
+      color: inherit;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: opacity 0.15s ease;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+
+    .button {
+      gap: 0.25rem;
+    }
+
+    .skeletonName {
+      flex-shrink: 0;
+    }
+
+    .skeletonButton {
+      flex-shrink: 0;
+    }
+  }
+
+  .projects {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex: 1;
+
+    .addProject,
+    .skeletonAddProject {
+      display: flex;
+      flex-direction: column;
+      width: clamp(280px, 30vw, 405px);
+      height: 100%;
+    }
+
+    .skeletonAddProject {
+      min-height: 212px;
+    }
+
+    .emptyWorkspace {
+      max-height: 58px;
+      padding-inline: clamp(8px, 5vw, 108px);
+    }
+
+    &.empty {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}

@@ -45,7 +45,7 @@ type TextProps<T extends React.ElementType> = {
   children: React.ReactNode;
 } & Omit<React.ComponentPropsWithoutRef<T>, "as" | "className">;
 
-const Text = <T extends React.ElementType = "p">({
+export const Text = <T extends React.ElementType = "p">({
   as,
   variant = "body-md",
   align = "left",
@@ -71,5 +71,3 @@ const Text = <T extends React.ElementType = "p">({
     </Component>
   );
 };
-
-export default Text;

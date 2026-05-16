@@ -1,0 +1,12 @@
+import React, { FC, ReactNode } from "react";
+import classes from "./index.module.scss";
+import { clsx } from "clsx";
+
+interface indexProps {
+  className?: string;
+  children: ReactNode;
+}
+
+export const DashedCard: FC<indexProps> = ({ className, children }) => {
+  return <div className={clsx(classes.card, className)}>{children}</div>;
+};

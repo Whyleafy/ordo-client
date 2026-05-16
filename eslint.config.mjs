@@ -1,101 +1,17 @@
-/**
- * THIS FILE WAS AUTO-GENERATED.
- * PLEASE DO NOT EDIT IT MANUALLY.
- * ===============================
- * IF YOU COPY THIS INTO AN ESLINT CONFIG, REMOVE THIS COMMENT BLOCK.
- */
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import prettier from "eslint-config-prettier/flat";
 
-import path from "node:path";
-
-import { includeIgnoreFile } from "@eslint/compat";
-import js from "@eslint/js";
-import { defineConfig } from "eslint/config";
-import { configs, plugins, rules } from "eslint-config-airbnb-extended";
-import { rules as prettierConfigRules } from "eslint-config-prettier";
-import prettierPlugin from "eslint-plugin-prettier";
-
-const gitignorePath = path.resolve(".", ".gitignore");
-
-const jsConfig = defineConfig([
-  // ESLint recommended config
-  {
-    name: "js/config",
-    ...js.configs.recommended,
-  },
-  // Stylistic plugin
-  plugins.stylistic,
-  // Import X plugin
-  plugins.importX,
-  // Airbnb base recommended config
-  ...configs.base.recommended,
-  // Strict import rules
-  rules.base.importsStrict,
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  prettier,
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
 ]);
 
-const nextConfig = defineConfig([
-  // React plugin
-  plugins.react,
-  // React hooks plugin
-  plugins.reactHooks,
-  // React JSX A11y plugin
-  plugins.reactA11y,
-  // Next.js plugin
-  plugins.next,
-  // Airbnb Next.js recommended config
-  ...configs.next.recommended,
-  // Strict React rules
-  rules.react.strict,
-]);
-
-const typescriptConfig = defineConfig([
-  // TypeScript ESLint plugin
-  plugins.typescriptEslint,
-  // Airbnb base TypeScript config
-  ...configs.base.typescript,
-  // Strict TypeScript rules
-  rules.typescript.typescriptEslintStrict,
-  // Airbnb Next.js TypeScript config
-  ...configs.next.typescript,
-]);
-
-const prettierConfig = defineConfig([
-  // Prettier plugin
-  {
-    name: "prettier/plugin/config",
-    plugins: {
-      prettier: prettierPlugin,
-    },
-  },
-  // Prettier config
-  {
-    name: "prettier/config",
-    rules: {
-      "react/require-default-props": "off",
-      "unused-imports/no-unused-vars": [
-        "warn",
-        {
-          vars: "all",
-          varsIgnorePattern: "^_",
-          args: "after-used",
-          argsIgnorePattern: "^_",
-        },
-      ],
-      "import/prefer-default-export": "off",
-      ...prettierConfigRules,
-      "prettier/prettier": "error",
-    },
-  },
-]);
-
-export default defineConfig([
-  // Ignore files and folders listed in .gitignore
-  includeIgnoreFile(gitignorePath),
-  // JavaScript config
-  ...jsConfig,
-  // Next.js config
-  ...nextConfig,
-  // TypeScript config
-  ...typescriptConfig,
-  // Prettier config
-  ...prettierConfig,
-]);
+export default eslintConfig;

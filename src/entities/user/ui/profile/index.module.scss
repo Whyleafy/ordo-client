@@ -1,0 +1,13 @@
+.profile {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+
+  .avatar {
+    border-radius: 0.5rem;
+  }
+
+  .email {
+    color: var(--neutral-400);
+  }
+}

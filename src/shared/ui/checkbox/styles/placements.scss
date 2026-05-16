@@ -1,19 +1,19 @@
 .right {
-    flex-direction: row;
+  flex-direction: row;
 }
 
 .left {
-    flex-direction: row-reverse;
+  flex-direction: row-reverse;
 }
 
 .top {
-    flex-direction: column-reverse;
-    justify-content: center;
-    align-items: center;
+  flex-direction: column-reverse;
+  justify-content: center;
+  align-items: center;
 }
 
 .bottom {
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }

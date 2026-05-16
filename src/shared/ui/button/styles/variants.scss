@@ -1,25 +1,102 @@
-.primary {
-  --background-color: var(--primary-500);
-  --text-color: var(--neutral-0);
-  --background-hover-color: var(--primary-600);
-}
-
-.secondary {
-  --background-color: transparent;
-  outline: 1px solid var(--primary-500);
-  --text-color: var(--primary-500);
-
-  &:hover {
-    color: var(--primary-600);
-    outline: 1px solid var(--primary-600);
+.button {
+  &.primary {
+    --background-color: var(--primary-500);
+    --text-color: var(--neutral-0);
+    --background-hover-color: var(--primary-600);
   }
-}
 
-.tertiary {
-}
+  &.secondary {
+    --background-color: transparent;
+    --text-color: var(--primary-500);
+    outline: 1px solid var(--primary-500);
 
-.neutral {
-}
+    &:hover {
+      color: var(--primary-600);
+      outline: 1px solid var(--primary-600);
+    }
+  }
 
-.neutral-text {
+  &.neutral {
+    --background-color: transparent;
+    --text-color: var(--neutral-700);
+    outline: 1px solid var(--neutral-100);
+    > svg {
+      color: var(--neutral-100) !important;
+    }
+
+    &:hover {
+      color: var(--neutral-900);
+      --text-color: var(--neutral-900);
+      background-color: transparent;
+      outline: 1px solid var(--neutral-200);
+
+      > svg {
+        fill: var(--neutral-200);
+      }
+    }
+
+    &:active {
+      outline: 1px solid var(--neutral-950);
+      color: var(--neutral-950);
+      --text-color: var(--neutral-950);
+      > svg {
+        fill: var(--neutral-950);
+      }
+    }
+  }
+
+  &.neutral-text {
+    --background-color: transparent;
+    --text-color: var(--neutral-700);
+    outline: none;
+    > svg {
+      color: var(--neutral-100) !important;
+    }
+
+    &:hover {
+      color: var(--neutral-900);
+      --text-color: var(--neutral-900);
+      --background-color: color-mix(
+        in srgb,
+        var(--neutral-900) 3%,
+        transparent
+      );
+
+      > svg {
+        fill: var(--neutral-200);
+      }
+    }
+
+    &:active {
+      color: var(--neutral-950);
+      --text-color: var(--neutral-950);
+      > svg {
+        fill: var(--neutral-950);
+      }
+    }
+  }
+
+  &.tertiary {
+    --background-color: transparent;
+    --text-color: var(--primary-500);
+    outline: none;
+    padding: 0.2rem;
+    > svg {
+      fill: var(--primary-600);
+    }
+
+    &:hover {
+      --text-color: var(--primary-600);
+      > svg {
+        fill: var(--primary-600);
+      }
+    }
+
+    &:active {
+      --text-color: var(--primary-700);
+      > svg {
+        fill: var(--primary-700);
+      }
+    }
+  }
 }

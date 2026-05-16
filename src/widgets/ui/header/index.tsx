@@ -28,7 +28,7 @@ const routes = [
   },
 ];
 
-const Header: React.FC<Props> = ({ className }) => {
+export const Header: React.FC<Props> = ({ className }) => {
   return (
     <header className={classes.header}>
       <div className={classes.menu}>
@@ -49,5 +49,3 @@ const Header: React.FC<Props> = ({ className }) => {
     </header>
   );
 };
-
-export default Header;

@@ -4,39 +4,99 @@
   margin: 0;
 }
 
-.display-xl { @include typography(display-xl); }
-.display-lg { @include typography(display-lg); }
-.display-md { @include typography(display-md); }
-.display-sm { @include typography(display-sm); }
+.display-xl {
+  @include typography(display-xl);
+}
+.display-lg {
+  @include typography(display-lg);
+}
+.display-md {
+  @include typography(display-md);
+}
+.display-sm {
+  @include typography(display-sm);
+}
 
-.headline-lg { @include typography(headline-lg); }
-.headline-md { @include typography(headline-md); }
-.headline-sm { @include typography(headline-sm); }
-.headline-xs { @include typography(headline-xs); }
+.headline-lg {
+  @include typography(headline-lg);
+}
+.headline-md {
+  @include typography(headline-md);
+}
+.headline-sm {
+  @include typography(headline-sm);
+}
+.headline-xs {
+  @include typography(headline-xs);
+}
 
-.title-lg { @include typography(title-lg); }
-.title-md { @include typography(title-md); }
-.title-sm { @include typography(title-sm); }
-.title-xs { @include typography(title-xs); }
-.title-2xs { @include typography(title-2xs); }
-.title-3xs { @include typography(title-3xs); }
+.title-lg {
+  @include typography(title-lg);
+}
+.title-md {
+  @include typography(title-md);
+}
+.title-sm {
+  @include typography(title-sm);
+}
+.title-xs {
+  @include typography(title-xs);
+}
+.title-2xs {
+  @include typography(title-2xs);
+}
+.title-3xs {
+  @include typography(title-3xs);
+}
 
-.label-lg { @include typography(label-lg); }
-.label-md { @include typography(label-md); }
-.label-sm { @include typography(label-sm); }
-.label-xs { @include typography(label-xs); }
-.label-2xs { @include typography(label-2xs); }
+.label-lg {
+  @include typography(label-lg);
+}
+.label-md {
+  @include typography(label-md);
+}
+.label-sm {
+  @include typography(label-sm);
+}
+.label-xs {
+  @include typography(label-xs);
+}
+.label-2xs {
+  @include typography(label-2xs);
+}
 
-.body-lg { @include typography(body-lg); }
-.body-md { @include typography(body-md); }
-.body-sm { @include typography(body-sm); }
-.body-xs { @include typography(body-xs); }
-.body-2xs { @include typography(body-2xs); }
+.body-lg {
+  @include typography(body-lg);
+}
+.body-md {
+  @include typography(body-md);
+}
+.body-sm {
+  @include typography(body-sm);
+}
+.body-xs {
+  @include typography(body-xs);
+}
+.body-2xs {
+  @include typography(body-2xs);
+}
 
-.align-left { text-align: left; }
-.align-center { text-align: center; }
-.align-right { text-align: right; }
+.align-left {
+  text-align: left;
+}
+.align-center {
+  text-align: center;
+}
+.align-right {
+  text-align: right;
+}
 
-.weight-regular { font-weight: 400; }
-.weight-medium { font-weight: 500; }
-.weight-bold { font-weight: 700; }
+.weight-regular {
+  font-weight: 400;
+}
+.weight-medium {
+  font-weight: 500;
+}
+.weight-bold {
+  font-weight: 700;
+}

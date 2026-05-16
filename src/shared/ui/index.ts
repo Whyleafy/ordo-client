@@ -1,4 +1,6 @@
-export { default as Text } from "./text";
+export { Skeleton } from "./skeleton";
+export { Text } from "./text";
+export { DashedCard } from "./dashed-card";
 export type { TextVariant } from "./text";
 export { default as Badge } from "./badge";
 export { default as Button } from "./button";

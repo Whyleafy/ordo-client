@@ -1,1 +1,2 @@
-export { default as Header } from './ui/header'
+export { Header } from "./ui/header";
+export { WorkspaceHeader } from "./workspace/workspace-header";

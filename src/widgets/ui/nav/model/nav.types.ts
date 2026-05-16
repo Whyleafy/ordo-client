@@ -1,4 +1,4 @@
 export type NavItemProps = {
-    value: string;
-    link: string
-}
+  value: string;
+  link: string;
+};

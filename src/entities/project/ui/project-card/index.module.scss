@@ -1,0 +1,130 @@
+.project {
+  border-radius: 8px;
+  width: clamp(280px, 30vw, 405px);
+  min-height: 200px;
+  .header {
+    align-items: flex-end;
+    border-radius: 8px 8px 0 0;
+    padding: 1rem;
+    background-image: url("/images/pattern.png");
+
+    &.red {
+      background-color: #f21f0f;
+    }
+
+    &.blue {
+      background-color: var(--primary-500);
+    }
+
+    &.yellow {
+      background-color: #ff9900;
+    }
+
+    &.green {
+      background-color: #409343;
+    }
+
+    &.teal {
+      background-color: #0097ab;
+    }
+
+    .icons {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.5rem;
+      > svg {
+        cursor: pointer;
+      }
+
+      .button {
+        padding: 0;
+
+        &:hover {
+          background-color: transparent;
+        }
+      }
+    }
+  }
+
+  &.projectLink {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: box-shadow 0.15s ease;
+
+    &:hover {
+      box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+    }
+
+    .icons {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  .content {
+    padding: 1rem 1.5rem;
+    border-radius: 0 0 8px 8px;
+    border: 1px solid var(--neutral-100);
+    border-top: none;
+
+    .title {
+      color: var(--neutral-800);
+    }
+
+    .description {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+
+      .note {
+        color: var(--neutral-500);
+        width: clamp(120px, 30vw, 190px);
+      }
+
+      .avatar {
+        border-radius: 50%;
+      }
+    }
+
+    .tasks {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      .counter {
+        color: var(--neutral-800);
+      }
+    }
+  }
+
+  &.loading {
+    overflow: hidden;
+    border: 1px solid var(--neutral-100);
+
+    .headerSkeleton {
+      width: 100%;
+      height: 64px;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .skeletonTitle {
+      width: 70%;
+    }
+
+    .skeletonNote {
+      width: clamp(120px, 30vw, 190px);
+    }
+
+    .skeletonTasks {
+      margin-top: 0.25rem;
+    }
+  }
+}

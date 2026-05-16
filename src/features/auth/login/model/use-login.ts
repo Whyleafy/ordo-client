@@ -15,5 +15,8 @@ export const useLogin = () => {
       toast.success("Вы успешно вошли в аккаунт!");
       router.push("/workspace");
     },
+    onError: (Error) => {
+      toast.error("Упс! Ошибка входа:(Попробуйте позже");
+    },
   });
 };
