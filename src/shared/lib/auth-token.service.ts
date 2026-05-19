@@ -13,16 +13,13 @@ export const getAccessToken = () => {
 
 export const saveTokenStorage = (accessToken: string) => {
   Cookies.set(EnumTokens.ACCESS_TOKEN, accessToken, {
+    expires: 1 / 24,
     domain: "localhost",
-    sameSite: "strict",
-    expires: 1,
   });
 };
 
 export const removeFromStorage = () => {
   Cookies.remove(EnumTokens.ACCESS_TOKEN, {
     domain: "localhost",
-    sameSite: "strict",
-    expires: 1,
   });
 };

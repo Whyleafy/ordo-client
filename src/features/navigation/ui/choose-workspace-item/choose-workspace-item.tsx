@@ -1,6 +1,7 @@
 import React from "react";
 import classes from "./choose-workspace-item.module.scss";
 import { Text } from "@/shared/ui";
+import clsx from "clsx";
 
 interface Props {
   name: string;
@@ -16,7 +17,12 @@ export const ChooseWorkspaceItem: React.FC<Props> = ({
   isSidebarOpen,
 }) => {
   return (
-    <div className={classes.item} id={id}>
+    <div
+      className={clsx(classes.item, {
+        [classes.short]: !isSidebarOpen,
+      })}
+      id={id}
+    >
       {imageUrl && (
         <img
           width={20}
