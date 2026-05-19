@@ -44,7 +44,7 @@ export function Providers({ children }: PropsWithChildren) {
             refetchOnWindowFocus: false,
           },
         },
-      }),
+      })
   );
 
   useEffect(() => {

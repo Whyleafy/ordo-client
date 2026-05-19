@@ -1,0 +1,37 @@
+.sidebar {
+  --sidebar-width: 280px;
+  width: var(--sidebar-width);
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 24px 0 0 24px;
+  transition: width 0.3s ease-in-out;
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .logo {
+      height: 30px;
+    }
+
+    .button {
+      padding: 0.625rem;
+    }
+  }
+
+  .text {
+    color: var(--neutral-500);
+    margin-bottom: 10px;
+  }
+
+  &.collapsed {
+    --sidebar-width: 88px;
+    align-items: center;
+    padding: 24px 0 0 0;
+  }
+  .openSidebar {
+    transform: rotate(180deg);
+  }
+}

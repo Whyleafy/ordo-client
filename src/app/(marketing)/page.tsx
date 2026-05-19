@@ -63,9 +63,8 @@ const Home: NextPage = () => (
           из единого организованного пространства.
         </Text>
         <div className={classes.continue}>
-          <Button textVariant="title-2xs" size="large">
+          <Button trailingIcon={<Arrow />} textVariant="title-2xs" size="large">
             Начните отсюда. Это бесплатно
-            <Arrow />
           </Button>
           <Text className={classes.note} variant="body-sm">
             Начните без оплаты

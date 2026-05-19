@@ -11,3 +11,33 @@
   --font-size-button: 0.75rem;
   --padding: 0.75rem;
 }
+
+.button.has-leading-icon {
+  --padding-left: 0.75rem;
+  padding-left: var(--padding-left);
+}
+
+.button.has-trailing-icon {
+  --padding-right: 0.75rem;
+  padding-right: var(--padding-right);
+}
+
+.large.button.has-leading-icon {
+  --padding-left: 1rem;
+}
+.medium.button.has-leading-icon {
+  --padding-left: 0.75rem;
+}
+.small.button.has-leading-icon {
+  --padding-left: 0.625rem;
+}
+
+.large.button.has-trailing-icon {
+  --padding-right: 1rem;
+}
+.medium.button.has-trailing-icon {
+  --padding-right: 0.75rem;
+}
+.small.button.has-trailing-icon {
+  --padding-right: 0.625rem;
+}
