@@ -13,15 +13,6 @@ export default async function WorkspaceOverviewPage({
 }: WorkspaceOverviewPageProps): Promise<JSX.Element> {
   const { wsId } = await params;
 
-  return (
-    <div>
-      <Link href={routes.workspaceList}>← Все рабочие области</Link>
-      <Text variant="title-md" style={{ display: "block", marginTop: "1rem" }}>
-        Overview
-      </Text>
-      <Text variant="body-sm" style={{ display: "block", marginTop: "0.5rem" }}>
-        Workspace: {wsId}
-      </Text>
-    </div>
-  );
+  const route = routes.workspaceOverview(wsId);
+  return <div>k</div>;
 }

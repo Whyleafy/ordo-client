@@ -1,6 +1,6 @@
 import React from "react";
 import classes from "./choose-workspace-item.module.scss";
-import { Text } from "@/shared/ui";
+import { SidebarCollapse, Text } from "@/shared/ui";
 import clsx from "clsx";
 
 interface Props {
@@ -31,7 +31,9 @@ export const ChooseWorkspaceItem: React.FC<Props> = ({
           alt={name}
         />
       )}
-      {isSidebarOpen && <Text variant="label-2xs">{name}</Text>}
+      <SidebarCollapse collapsed={!isSidebarOpen}>
+        <Text variant="label-2xs">{name}</Text>
+      </SidebarCollapse>
     </div>
   );
 };

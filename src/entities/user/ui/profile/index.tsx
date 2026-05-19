@@ -1,9 +1,11 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Skeleton, Text } from "@/shared/ui/index";
+import { Button, Skeleton, Text } from "@/shared/ui/index";
 
 import classes from "./index.module.scss";
+import Bell from "../../../../../public/icons/bell.svg";
+import Settings from "../../../../../public/icons/settings.svg";
 import { meQueryOptions } from "@/features/auth/session/model/me-query-options";
 
 export const UserProfile = () => {
@@ -38,6 +40,12 @@ export const UserProfile = () => {
           </Text>
         )}
       </div>
+      <Button variant="neutral" className={classes.button}>
+        <Bell />
+      </Button>
+      <Button variant="neutral" className={classes.button}>
+        <Settings />
+      </Button>
     </div>
   );
 };

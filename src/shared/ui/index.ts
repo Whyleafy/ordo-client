@@ -7,3 +7,4 @@ export { default as Button } from "./button";
 export { Input } from "./input";
 export { Modal } from "./modal";
 export { default as Checkbox } from "./checkbox";
+export { SidebarCollapse } from "./sidebar-collapse";

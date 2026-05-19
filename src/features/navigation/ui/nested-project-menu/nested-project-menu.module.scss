@@ -2,12 +2,18 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  position: relative;
+}
+
+.navPopover {
+  z-index: 1;
 }
 
 .trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  overflow: hidden;
 
   width: 100%;
   padding: 4px;
@@ -19,7 +25,7 @@
 
   cursor: pointer;
 
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease;
 
   &:hover {
     background-color: var(--neutral-50);
@@ -27,10 +33,6 @@
     .iconWrapper {
       background-color: var(--neutral-0);
     }
-  }
-
-  &.short {
-    width: fit-content;
   }
 }
 
@@ -75,12 +77,28 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  max-width: 1.5rem;
 
-  transition: transform 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity var(--sidebar-transition, 0.3s ease-in-out),
+    max-width var(--sidebar-transition, 0.3s ease-in-out);
+
+  &.arrowCollapsed {
+    max-width: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 
 .arrowOpen {
   transform: rotate(180deg);
+}
+
+.inlinePanel {
+  animation: dropdown 0.2s ease-out forwards;
 }
 
 .menu {
@@ -92,14 +110,54 @@
   padding-left: 0.625rem;
 
   border-left: 2px solid var(--neutral-100);
-  animation: dropdown 0.2s ease-out forwards;
 }
 
-.button {
-  animation: dropdown 0.2s ease-out forwards;
+.popover {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 0;
+  z-index: 30;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  min-width: 240px;
+  padding: 8px;
+
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-100);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+
+  animation: popoverIn 0.15s ease-out forwards;
+}
+
+.popoverList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.popoverFooter {
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid var(--neutral-100);
+
+  &.empty {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: none;
+  }
+}
+
+.createButton {
+  width: 100%;
 }
 
 .item {
+  display: flex;
+  overflow: hidden;
   border-radius: 8px;
   margin-bottom: 12px;
 
@@ -112,6 +170,15 @@
 
   &:hover {
     color: var(--primary-500);
+  }
+
+  &.popoverItem {
+    margin-bottom: 0;
+    padding: 8px 12px;
+
+    &:hover {
+      background-color: var(--neutral-50);
+    }
   }
 }
 
@@ -132,5 +199,17 @@
     opacity: 1;
     filter: blur(0);
     transform: translateY(0);
+  }
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }

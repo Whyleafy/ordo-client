@@ -6,7 +6,7 @@ import { useParams, usePathname } from "next/navigation";
 
 import { useWorkspaces } from "@/features/workspace/get-workspaces/model/useWorkspaces";
 import { routes } from "@/shared/lib/routes";
-import { Text } from "@/shared/ui";
+import { SidebarCollapse, Text } from "@/shared/ui";
 
 import Overview from "../../../../../public/icons/overview.svg";
 import OverviewFilled from "../../../../../public/icons/overview-filled.svg";
@@ -57,7 +57,6 @@ export const ProjectsNav = ({ className, isSidebarOpen }: ProjectsNavProps) => {
         href={overviewHref}
         className={clsx(classes.overview, {
           [classes.active]: isOverviewActive,
-          [classes.short]: !isSidebarOpen,
         })}
       >
         <div
@@ -68,7 +67,9 @@ export const ProjectsNav = ({ className, isSidebarOpen }: ProjectsNavProps) => {
           {isOverviewActive ? <OverviewFilled /> : <Overview />}
         </div>
 
-        {isSidebarOpen && <Text variant="body-md">Статистика</Text>}
+        <SidebarCollapse collapsed={!isSidebarOpen}>
+          <Text variant="body-md">Статистика</Text>
+        </SidebarCollapse>
       </Link>
 
       <NestedProjectMenu

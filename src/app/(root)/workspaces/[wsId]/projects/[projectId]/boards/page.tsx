@@ -13,18 +13,5 @@ export default async function ProjectBoardsPage({
 }: ProjectBoardsPageProps): Promise<JSX.Element> {
   const { wsId, projectId } = await params;
 
-  return (
-    <div>
-      <Link href={routes.workspaceOverview(wsId)}>← Overview</Link>
-      <Text variant="title-md" style={{ display: "block", marginTop: "1rem" }}>
-        Boards
-      </Text>
-      <Text variant="body-sm" style={{ display: "block", marginTop: "0.5rem" }}>
-        Workspace: {wsId}
-      </Text>
-      <Text variant="body-sm" style={{ display: "block", marginTop: "0.25rem" }}>
-        Project: {projectId}
-      </Text>
-    </div>
-  );
+  return <div>ухты</div>;
 }
