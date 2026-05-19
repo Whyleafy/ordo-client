@@ -12,17 +12,12 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   textVariant?: TextVariant;
   variant?: "primary" | "secondary" | "tertiary" | "neutral" | "neutral-text";
   size?: "tiny" | "small" | "medium" | "large";
+  leadingIcon?: ReactNode;
+  trailingIcon?: ReactNode;
   fullWidth?: boolean;
   loading?: boolean;
   htmlDisabled?: boolean;
 };
-
-const textVariantBySize = {
-  tiny: "body-xs",
-  small: "body-sm",
-  medium: "body-md",
-  large: "body-md",
-} as const;
 
 const Button = ({
   children,
@@ -31,6 +26,8 @@ const Button = ({
   disabled = false,
   textVariant = "body-md",
   fullWidth = false,
+  trailingIcon,
+  leadingIcon,
   loading = false,
   htmlDisabled = disabled || loading,
   tabIndex = 0,
@@ -51,9 +48,11 @@ const Button = ({
       classes[size],
       {
         [classes.disabled]: disabled,
+        [classes["has-leading-icon"]]: leadingIcon,
+        [classes["has-trailing-icon"]]: trailingIcon,
         [classes.loading]: loading,
         [classes.fullWidth]: fullWidth,
-      },
+      }
     )}
   >
     {loading ? (
@@ -89,9 +88,17 @@ const Button = ({
         </circle>
       </svg>
     ) : null}
-    <Text variant={textVariant} className={classes.children}>
-      {children}
-    </Text>
+    <>
+      {leadingIcon && (
+        <span className={classes.iconWrapper}>{leadingIcon}</span>
+      )}
+      <Text variant={textVariant} className={classes.children}>
+        {children}
+      </Text>
+      {trailingIcon && (
+        <span className={classes.iconWrapper}>{trailingIcon}</span>
+      )}
+    </>
   </button>
 );
 

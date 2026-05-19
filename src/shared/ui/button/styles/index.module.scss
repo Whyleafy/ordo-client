@@ -42,6 +42,11 @@
     opacity: 0.5;
     pointer-events: none;
   }
+  .iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 @import "variants";
 @import "sizes";

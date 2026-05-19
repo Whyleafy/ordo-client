@@ -92,12 +92,18 @@ export const WorkspaceCard: FC<WorkspaceCardProps> = (props) => {
           )}
           <Text variant="label-md">{name}</Text>
         </Link>
-        <Button className={classes.button} variant="neutral-text">
-          <Overview />
+        <Button
+          leadingIcon={<Overview />}
+          className={classes.button}
+          variant="neutral-text"
+        >
           Статистика
         </Button>
-        <Button className={classes.button} variant="neutral-text">
-          <Settings />
+        <Button
+          leadingIcon={<Settings />}
+          className={classes.button}
+          variant="neutral-text"
+        >
           Настройки
         </Button>
       </div>

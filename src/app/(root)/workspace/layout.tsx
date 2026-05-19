@@ -2,13 +2,33 @@ import type { JSX, ReactNode } from "react";
 import { WorkspaceHeader } from "@/widgets";
 import classes from "./layout.module.scss";
 
-export default function WorkspaceLayout({
+import {
+  QueryClient,
+  dehydrate,
+  HydrationBoundary,
+} from "@tanstack/react-query";
+import { getWorkspaces } from "@/entities/workspace/api/workspace.api";
+
+export default async function WorkspaceLayout({
   children,
-}: Readonly<{ children: ReactNode }>): JSX.Element {
+}: {
+  children: ReactNode;
+}): Promise<JSX.Element> {
+  const queryClient = new QueryClient();
+
+  try {
+    await queryClient.prefetchQuery({
+      queryKey: ["workspaces"],
+      queryFn: getWorkspaces,
+    });
+  } catch {}
+
   return (
-    <div className={classes.wrapper}>
-      <WorkspaceHeader />
-      {children}
-    </div>
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <div className={classes.wrapper}>
+        <WorkspaceHeader />
+        {children}
+      </div>
+    </HydrationBoundary>
   );
 }

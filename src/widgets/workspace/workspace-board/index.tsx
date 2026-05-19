@@ -1,7 +1,6 @@
 "use client";
 
 import clsx from "clsx";
-
 import { WorkspaceCard } from "@/entities";
 import { useWorkspaces } from "@/features/workspace/get-workspaces/model/useWorkspaces";
 import { Button, DashedCard } from "@/shared/ui";
@@ -14,7 +13,7 @@ export const WorkspaceBoard = () => {
   const { data, isLoading } = useWorkspaces();
 
   const isEmpty = !isLoading && (data?.length ?? 0) === 0;
-  const hasWorkspaces = !isLoading && (data?.length ?? 0) > 0;
+  const hasWorkspaces = (data?.length ?? 0) > 0;
 
   return (
     <div

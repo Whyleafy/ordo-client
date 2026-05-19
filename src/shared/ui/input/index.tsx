@@ -26,7 +26,7 @@ export type InputProps = {
   "children" | "type"
 >;
 
-const Input = forwardRef<HTMLInputElement, InputProps>(
+export const Input = forwardRef<HTMLInputElement, InputProps>(
   (
     {
       type = "text",
@@ -43,7 +43,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       onKeyDown,
       ...props
     },
-    forwardedRef,
+    forwardedRef
   ) => {
     const hasStart = Boolean(startContent);
     const hasEnd = Boolean(endContent);
@@ -105,7 +105,5 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         </div>
       </label>
     );
-  },
+  }
 );
-
-export default Input;
