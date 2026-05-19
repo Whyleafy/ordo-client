@@ -6,7 +6,10 @@
   color: inherit;
   background-color: transparent;
   cursor: pointer;
+
   &.short {
     justify-content: center;
+    width: 100%;
+    gap: 0;
   }
 }

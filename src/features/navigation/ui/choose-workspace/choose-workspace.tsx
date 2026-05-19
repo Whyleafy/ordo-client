@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useClickAway } from "react-use";
+import { Text } from "@/shared/ui";
 import clsx from "clsx";
 import { useRouter, useParams } from "next/navigation";
 
@@ -36,14 +37,33 @@ export const ChooseWorkspace = ({ isSidebarOpen }: Props) => {
   const isReady = workspaces && currentWorkspace;
 
   if (!isReady) {
-    return <Skeleton className={classes.skeleton} height={46} />;
+    return (
+      <>
+        <Text
+          variant="body-xs"
+          className={clsx(classes.title, {
+            [classes.showTitle]: isSidebarOpen,
+          })}
+        >
+          Сменить рабочую область
+        </Text>
+        <Skeleton className={classes.skeleton} height={46} />
+      </>
+    );
   }
 
   return (
-    <div
-      className={clsx(classes.dropdown, { [classes.short]: !isSidebarOpen })}
-      ref={ref}
-    >
+    <div className={classes.dropdown} ref={ref}>
+      {isSidebarOpen && (
+        <Text
+          variant="body-xs"
+          className={clsx(classes.title, {
+            [classes.showTitle]: isSidebarOpen,
+          })}
+        >
+          Сменить рабочую область
+        </Text>
+      )}
       <button
         type="button"
         className={clsx(classes.trigger, {
@@ -60,11 +80,9 @@ export const ChooseWorkspace = ({ isSidebarOpen }: Props) => {
         />
 
         <span
-          className={clsx(
-            classes.arrow,
-            isOpen && classes.arrowOpen,
-            !isSidebarOpen && classes.hide
-          )}
+          className={clsx(classes.arrow, isOpen && classes.arrowOpen, {
+            [classes.arrowCollapsed]: !isSidebarOpen,
+          })}
         >
           <Arrow />
         </span>

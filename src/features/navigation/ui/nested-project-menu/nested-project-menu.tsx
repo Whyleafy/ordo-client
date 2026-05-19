@@ -1,8 +1,11 @@
+"use client";
+
 import clsx from "clsx";
 import Link from "next/link";
-import React from "react";
+import React, { useRef } from "react";
+import { useClickAway } from "react-use";
 
-import { Button, Modal, Skeleton, Text } from "@/shared/ui";
+import { Skeleton, SidebarCollapse, Text } from "@/shared/ui";
 
 import Layers from "../../../../../public/icons/layers.svg";
 import LayersFilled from "../../../../../public/icons/layers-filled.svg";
@@ -37,8 +40,60 @@ export const NestedProjectMenu: React.FC<Props> = ({
   projects,
   isSidebarOpen,
 }) => {
+  const ref = useRef<HTMLElement>(null);
   const hasActiveProject = projects.some((project) => project.isActive);
-  console.log(projects);
+  const isPopover = !isSidebarOpen;
+
+  useClickAway(ref, () => {
+    if (isOpen && isPopover) {
+      onToggle();
+    }
+  });
+
+  const handleProjectClick = () => {
+    if (isPopover && isOpen) {
+      onToggle();
+    }
+  };
+
+  const projectLinks = projects.map((project) => (
+    <Link
+      key={project.id}
+      href={project.href}
+      className={clsx(classes.item, {
+        [classes.activeItem]: project.isActive,
+        [classes.popoverItem]: isPopover,
+      })}
+      onClick={handleProjectClick}
+    >
+      <Text variant="body-sm">{project.name}</Text>
+    </Link>
+  ));
+
+  const menuPanel = (
+    <>
+      {projects.length > 0 && (
+        <div
+          className={clsx({
+            [classes.menu]: isSidebarOpen,
+            [classes.popoverList]: isPopover,
+          })}
+        >
+          {projectLinks}
+        </div>
+      )}
+      <div
+        className={clsx({
+          [classes.popoverFooter]: isPopover,
+          [classes.empty]: projects.length === 0,
+        })}
+      >
+        <CreateProjectModal
+          className={isPopover ? classes.createButton : undefined}
+        />
+      </div>
+    </>
+  );
 
   if (isLoading) {
     return (
@@ -51,12 +106,16 @@ export const NestedProjectMenu: React.FC<Props> = ({
   }
 
   return (
-    <nav className={clsx(classes.nav, className)}>
+    <nav
+      className={clsx(classes.nav, className, {
+        [classes.navPopover]: isPopover,
+      })}
+      ref={ref}
+    >
       <button
         type="button"
         className={clsx(classes.trigger, {
-          [classes.open]: hasActiveProject,
-          [classes.short]: !isSidebarOpen,
+          [classes.open]: hasActiveProject || (isPopover && isOpen),
         })}
         onClick={onToggle}
       >
@@ -69,42 +128,27 @@ export const NestedProjectMenu: React.FC<Props> = ({
             {hasActiveProject ? <LayersFilled /> : <Layers />}
           </div>
 
-          {isSidebarOpen && <Text variant="body-md">Проекты</Text>}
+          <SidebarCollapse collapsed={!isSidebarOpen}>
+            <Text variant="body-md">Проекты</Text>
+          </SidebarCollapse>
         </div>
 
         <span
           className={clsx(classes.arrow, {
             [classes.arrowOpen]: isOpen,
+            [classes.arrowCollapsed]: !isSidebarOpen,
           })}
         >
-          {isSidebarOpen && <Arrow />}
+          <Arrow />
         </span>
       </button>
 
-      {isOpen && (
-        <div>
-          <div
-            className={clsx({
-              [classes.menu]: projects.length > 0,
-            })}
-          >
-            {projects.map((project) => (
-              <Link
-                key={project.id}
-                href={project.href}
-                className={clsx(classes.item, {
-                  [classes.activeItem]: project.isActive,
-                })}
-              >
-                {isSidebarOpen && <Text variant="body-sm">{project.name}</Text>}
-              </Link>
-            ))}
-          </div>
-          <div>
-            <CreateProjectModal />
-          </div>
-        </div>
-      )}
+      {isOpen &&
+        (isPopover ? (
+          <div className={classes.popover}>{menuPanel}</div>
+        ) : (
+          <div className={classes.inlinePanel}>{menuPanel}</div>
+        ))}
     </nav>
   );
 };
