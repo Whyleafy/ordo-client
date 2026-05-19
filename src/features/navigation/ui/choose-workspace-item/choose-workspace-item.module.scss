@@ -6,4 +6,7 @@
   color: inherit;
   background-color: transparent;
   cursor: pointer;
+  &.short {
+    justify-content: center;
+  }
 }

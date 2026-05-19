@@ -1,16 +1,15 @@
-"use client";
-
 import clsx from "clsx";
 import Link from "next/link";
 import React from "react";
 
-import { Button, Skeleton, Text } from "@/shared/ui";
+import { Button, Modal, Skeleton, Text } from "@/shared/ui";
 
 import Layers from "../../../../../public/icons/layers.svg";
 import LayersFilled from "../../../../../public/icons/layers-filled.svg";
 import Arrow from "../../../../../public/icons/arrow-down.svg";
 
 import classes from "./nested-project-menu.module.scss";
+import { CreateProjectModal } from "@/features/project/create-project/ui/create-project-modal";
 
 const NAV_SKELETON_COUNT = 4;
 
@@ -39,6 +38,7 @@ export const NestedProjectMenu: React.FC<Props> = ({
   isSidebarOpen,
 }) => {
   const hasActiveProject = projects.some((project) => project.isActive);
+  console.log(projects);
 
   if (isLoading) {
     return (
@@ -83,7 +83,11 @@ export const NestedProjectMenu: React.FC<Props> = ({
 
       {isOpen && (
         <div>
-          <div className={classes.menu}>
+          <div
+            className={clsx({
+              [classes.menu]: projects.length > 0,
+            })}
+          >
             {projects.map((project) => (
               <Link
                 key={project.id}
@@ -92,20 +96,12 @@ export const NestedProjectMenu: React.FC<Props> = ({
                   [classes.activeItem]: project.isActive,
                 })}
               >
-                {!isSidebarOpen && (
-                  <Text variant="body-sm">{project.name}</Text>
-                )}
+                {isSidebarOpen && <Text variant="body-sm">{project.name}</Text>}
               </Link>
             ))}
           </div>
           <div>
-            <Button
-              className={classes.button}
-              textVariant="body-xs"
-              variant="tertiary"
-            >
-              + Добавить проект
-            </Button>
+            <CreateProjectModal />
           </div>
         </div>
       )}
