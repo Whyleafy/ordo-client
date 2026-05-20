@@ -17,7 +17,7 @@ import {
   isValidElement,
 } from "react";
 import { createPortal } from "react-dom";
-import classes from "./modal.module.scss";
+import classes from "./Modal.module.scss";
 
 interface ModalContextValue {
   isOpen: boolean;

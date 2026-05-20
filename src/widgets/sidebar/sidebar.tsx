@@ -2,7 +2,7 @@
 
 import { ChooseWorkspace, ProjectsNav } from "@/features/navigation";
 import React, { useState } from "react";
-import classes from "./sidebar.module.scss";
+import classes from "./Sidebar.module.scss";
 import Logo from "../../../public/icons/ordo-logo.svg";
 import { Button, SidebarCollapse, Text } from "@/shared/ui";
 import CloseSidebar from "../../../public/icons/sidebar-close.svg";

@@ -1,4 +1,4 @@
-import { PreviewProjectDTO } from "@/entities/project/model/project.types";
+import type { PreviewProjectDTO } from "@/entities/project";
 
 export interface WorkspaceDto {
   id: string;

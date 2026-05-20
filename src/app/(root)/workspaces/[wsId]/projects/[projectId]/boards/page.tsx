@@ -13,5 +13,5 @@ export default async function ProjectBoardsPage({
 }: ProjectBoardsPageProps): Promise<JSX.Element> {
   const { wsId, projectId } = await params;
 
-  return <div>ухты</div>;
+  return <div>Я страница проекта с ID: {projectId}</div>;
 }

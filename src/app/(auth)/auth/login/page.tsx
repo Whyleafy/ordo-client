@@ -1,4 +1,4 @@
-import LoginForm from "@/features/auth/login/ui";
+import { LoginForm } from "@/features/auth/login";
 import { NextPage } from "next";
 import { Text } from "@/shared/ui";
 import classes from "./page.module.scss";
