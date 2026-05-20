@@ -1,0 +1,200 @@
+.label {
+  --error-color: var(--error-500);
+  --color: var(--neutral-1000);
+  --placeholder-color: var(--neutral-400);
+  --label-color: var(--neutral-800);
+  --outline-color: var(--neutral-300);
+  --background-color: var(--neutral-0);
+
+  --pad-x: 16px;
+  --icon-size: 24px;
+  --icon-gap: 8px;
+
+  --start-offset: calc(
+    var(--pad-x) + (var(--has-start, 0) * (var(--icon-size) + var(--icon-gap)))
+  );
+
+  --end-offset: calc(
+    var(--pad-x) + (var(--has-end, 0) * (var(--icon-size) + var(--icon-gap)))
+  );
+
+  position: relative;
+  display: block;
+
+  .text {
+    margin-bottom: 8px;
+    user-select: none;
+    display: block;
+    position: absolute;
+    top: -16px;
+    left: 12px;
+    border-radius: 0.5rem;
+    background-color: var(--neutral-0);
+    padding: 2px 8px;
+    z-index: 1000;
+    color: var(--label-color);
+    transition: color 200ms ease;
+  }
+
+  .required {
+    color: var(--error-color);
+  }
+
+  .inputWrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  .startSlot {
+    position: absolute;
+    left: var(--pad-x);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    color: var(--label-color);
+  }
+
+  .endSlot {
+    position: absolute;
+    right: var(--pad-x);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: var(--icon-gap);
+    pointer-events: none;
+    color: var(--label-color);
+  }
+
+  .passwordToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--neutral-500);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: color 200ms ease;
+
+    &:hover:not(:disabled) {
+      color: var(--neutral-800);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .toggleIcon {
+    display: flex;
+  }
+
+  .input {
+    --outline-width: 1.5px;
+
+    color: var(--color);
+    outline: var(--outline-width) solid var(--outline-color);
+    outline-offset: -1px;
+
+    border-radius: 0.5rem;
+    background-color: var(--background-color);
+    border: none;
+    font-family: var(--font-inter);
+    font-weight: 500;
+    width: 100%;
+
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+
+    padding-left: var(--start-offset);
+    padding-right: var(--end-offset);
+
+    transition:
+      outline-color 200ms ease-in-out,
+      background-color 200ms ease-in-out,
+      color 125ms ease-in-out;
+
+    &::placeholder {
+      color: var(--placeholder-color);
+      opacity: 1;
+    }
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+    }
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus {
+      border: 1px solid var(--primary-500);
+      -webkit-text-fill-color: var(--neutral-1000);
+      -webkit-box-shadow: 0 0 0px 1000px transparent inset;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
+    &:not(:focus-within):hover {
+      --outline-color: var(--neutral-600);
+    }
+  }
+
+  &[data-note],
+  &[data-error] {
+    &::after {
+      --padding-x: 8px;
+
+      position: absolute;
+      inset: auto var(--padding-x) 0;
+      width: 100%;
+      max-width: calc(100% - var(--padding-x) * 2);
+      bottom: -24px;
+
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      font-size: 0.875rem;
+      line-height: 1.2;
+
+      color: var(--note-color);
+      opacity: 1;
+
+      transition: color 200ms ease;
+    }
+  }
+
+  &.disabled {
+    opacity: 0.5;
+  }
+
+  &:not(.disabled):not([data-error]) {
+    &:focus-within {
+      --outline-color: var(--info-500);
+      --label-color: var(--info-500);
+    }
+  }
+
+  &[data-note]::after {
+    --note-color: var(--label-color);
+    content: attr(data-note);
+    opacity: 0.8;
+  }
+
+  &[data-error] {
+    --label-color: var(--error-color);
+
+    .input {
+      --outline-color: var(--error-color);
+    }
+
+    &::after {
+      --note-color: var(--error-color);
+      content: attr(data-error);
+    }
+  }
+}

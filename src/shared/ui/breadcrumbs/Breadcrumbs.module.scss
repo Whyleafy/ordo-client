@@ -1,0 +1,38 @@
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.link {
+  color: var(--neutral-600);
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--neutral-800);
+  }
+}
+
+.current {
+  color: var(--primary-500);
+  font-weight: 600;
+}
+
+.plain {
+  color: var(--primary-400);
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  color: var(--neutral-400);
+}

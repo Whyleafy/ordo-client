@@ -1,0 +1,53 @@
+.trigger {
+  border: none;
+  background: transparent;
+  padding: 0.45rem;
+  border-radius: 10px;
+  --glow-color: color-mix(in oklch, var(--nutral-900), white 25%);
+  --background-color: transparent;
+  --text-color: var(--neutral-900);
+  cursor: pointer;
+
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.dropdown {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  min-width: 180px;
+  transform: translateX(-100%) translateY(-8px);
+  border-radius: 8px;
+  outline: 1px solid var(--neutral-200);
+  background-color: var(--neutral-0);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s ease;
+
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.item {
+  width: 100%;
+  border: none;
+  background-color: transparent;
+  color: var(--neutral-0);
+  padding: 10px 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s linear;
+
+  &:hover {
+    background-color: var(--neutral-200);
+    color: var(--neutral-700);
+  }
+}

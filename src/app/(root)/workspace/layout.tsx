@@ -7,7 +7,7 @@ import {
   dehydrate,
   HydrationBoundary,
 } from "@tanstack/react-query";
-import { getWorkspaces } from "@/entities/workspace/api/workspace.api";
+import { getWorkspaces } from "@/entities/workspace";
 
 export default async function WorkspaceLayout({
   children,

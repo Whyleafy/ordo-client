@@ -1,6 +1,6 @@
 import type { JSX } from "react";
 
-import { WorkspaceBoard } from "@/widgets/workspace/workspace-board";
+import { WorkspaceBoard } from "@/widgets/workspace";
 
 import classes from "./page.module.scss";
 

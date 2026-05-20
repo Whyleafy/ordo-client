@@ -14,5 +14,5 @@ export default async function WorkspaceOverviewPage({
   const { wsId } = await params;
 
   const route = routes.workspaceOverview(wsId);
-  return <div>k</div>;
+  return <div>Я страница рабочего пространства с ID: {wsId}</div>;
 }

@@ -12,7 +12,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import type { PropsWithChildren } from "react";
 
-import { meQueryOptions } from "@/features/auth/session/model/me-query-options";
+import { meQueryOptions } from "@/features/auth/session";
 import { Toaster } from "sonner";
 
 function MeBootstrap() {

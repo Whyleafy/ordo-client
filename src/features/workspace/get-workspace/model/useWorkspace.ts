@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { WorkspaceDto } from "@/entities/workspace/model/workspace.types";
+import type { WorkspaceDto } from "@/entities/workspace";
 
 import { workspaceQueryOptions } from "./workspace-query-options";
 
