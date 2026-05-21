@@ -3,7 +3,7 @@ import { NextPage } from "next";
 import { Text } from "@/shared/ui";
 import classes from "./page.module.scss";
 
-const LoginPage: NextPage = () => (
+const LoginPage = () => (
   <div className={classes.loginPage}>
     <div className={classes.text}>
       <Text variant="display-md">Вход в аккаунт</Text>
