@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, useState } from "react";
+import { useState } from "react";
 import classes from "./LoginForm.module.scss";
 import { Button, Checkbox, Input } from "@/shared/ui";
 import { useLogin } from "../model/use-login";
@@ -11,7 +11,7 @@ import Email from "../../../../../public/icons/mail.svg";
 import Lock from "../../../../../public/icons/lock.svg";
 import LoginIcon from "../../../../../public/icons/login-icon.svg";
 
-export const LoginForm = (): JSX.Element => {
+export const LoginForm = () => {
   const [agree, setAgree] = useState(false);
   const { register, handleSubmit, reset } = useForm({
     mode: "onChange",
