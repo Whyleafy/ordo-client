@@ -20,7 +20,7 @@ export type CheckboxProps = {
   "children" | "type" | "size"
 >;
 
-const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
+export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   (
     {
       label,
@@ -79,4 +79,3 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   },
 );
 
-export default Checkbox;
