@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-return */
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -25,6 +24,10 @@ const nextConfig: NextConfig = {
 
     fileLoaderRule.exclude = /\.svg$/i;
     return config;
+  },
+  sassOptions: {
+    quietDeps: true,
+    silenceDeprecations: ["global-builtin", "import"],
   },
 };
 
