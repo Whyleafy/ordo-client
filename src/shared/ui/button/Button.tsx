@@ -19,7 +19,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   htmlDisabled?: boolean;
 };
 
-const Button = ({
+export const Button = ({
   children,
   variant = "primary",
   size = "medium",
@@ -102,4 +102,3 @@ const Button = ({
   </button>
 );
 
-export default Button;
