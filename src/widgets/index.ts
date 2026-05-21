@@ -1,5 +1,5 @@
 export { Header } from "./ui/header";
-export { Sidebar } from "./Sidebar";
+export { Sidebar } from "./sidebar";
 export {
   TopBar,
   WorkspaceBoard,
