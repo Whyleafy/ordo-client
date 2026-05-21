@@ -11,7 +11,7 @@ import Email from "../../../../../public/icons/mail.svg";
 import Lock from "../../../../../public/icons/lock.svg";
 import LoginIcon from "../../../../../public/icons/login-icon.svg";
 
-const LoginForm = (): JSX.Element => {
+export const LoginForm = (): JSX.Element => {
   const [agree, setAgree] = useState(false);
   const { register, handleSubmit, reset } = useForm({
     mode: "onChange",
@@ -69,4 +69,3 @@ const LoginForm = (): JSX.Element => {
   );
 };
 
-export default LoginForm;
