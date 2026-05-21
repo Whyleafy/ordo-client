@@ -13,7 +13,13 @@ export const UserProfile = () => {
   const user = data?.user;
 
   if (isLoading) {
-    return <Skeleton height={46} width={120} />;
+    return (
+      <div className={classes.profile}>
+        <Skeleton height={46} width={140} />
+        <Skeleton height={46} width={46} />
+        <Skeleton height={46} width={46} />
+      </div>
+    );
   }
 
   return (

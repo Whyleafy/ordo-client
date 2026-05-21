@@ -93,7 +93,7 @@ export const WorkspaceCard: FC<WorkspaceCardProps> = (props) => {
           <Text variant="label-md">{name}</Text>
         </Link>
         <Button
-          leadingIcon={<Overview />}
+          leadingIcon={<Overview width={20} height={20} />}
           className={classes.button}
           variant="neutral-text"
         >
@@ -132,7 +132,7 @@ export const WorkspaceCard: FC<WorkspaceCardProps> = (props) => {
             ))}
 
             <DashedCard className={classes.addProject}>
-              <Plus />
+              <Plus width={40} height={40} />
               <Text variant="body-sm">Добавить новый проект</Text>
             </DashedCard>
           </>

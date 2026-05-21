@@ -10,18 +10,28 @@ import {
   ReactNode,
   RefObject,
   useContext,
+  useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
   isValidElement,
 } from "react";
 import { createPortal } from "react-dom";
-import classes from "./Modal.module.scss";
+import classes from "./modal.module.scss";
+import { Text } from "@/shared/ui";
+
+const TRANSITION_MS = 250;
+
+type ModalVisualState = "open" | "closed";
 
 interface ModalContextValue {
   isOpen: boolean;
+  shouldRender: boolean;
+  visualState: ModalVisualState;
   setIsOpen: (open: boolean) => void;
+  onContentTransitionEnd: (event: React.TransitionEvent<HTMLDivElement>) => void;
   triggerRef: RefObject<HTMLElement | null>;
   contentRef: RefObject<HTMLDivElement | null>;
 }
@@ -54,12 +64,24 @@ const Root = ({
   onOpenChange,
 }: RootProps) => {
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
-
   const isControlled = open !== undefined;
   const isOpen = isControlled ? open : internalOpen;
+  const [shouldRender, setShouldRender] = useState(
+    () => (isControlled ? (open ?? false) : defaultOpen)
+  );
+  const [visualState, setVisualState] = useState<ModalVisualState>("closed");
 
   const triggerRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const transitionGenRef = useRef(0);
+
+  const clearExitTimer = () => {
+    if (exitTimerRef.current) {
+      clearTimeout(exitTimerRef.current);
+      exitTimerRef.current = null;
+    }
+  };
 
   const setIsOpen = (nextOpen: boolean) => {
     if (!isControlled) {
@@ -68,6 +90,54 @@ const Root = ({
 
     onOpenChange?.(nextOpen);
   };
+
+  const finishExit = useCallback(() => {
+    clearExitTimer();
+    setShouldRender(false);
+    setVisualState("closed");
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+
+    clearExitTimer();
+    const gen = ++transitionGenRef.current;
+
+    setShouldRender(true);
+    setVisualState("closed");
+
+    const frame = requestAnimationFrame(() => {
+      if (gen !== transitionGenRef.current) return;
+      setVisualState("open");
+    });
+
+    return () => {
+      transitionGenRef.current += 1;
+      cancelAnimationFrame(frame);
+    };
+  }, [isOpen]);
+
+  useLayoutEffect(() => {
+    if (isOpen || !shouldRender) return;
+
+    const gen = ++transitionGenRef.current;
+
+    const frame = requestAnimationFrame(() => {
+      if (gen !== transitionGenRef.current) return;
+      setVisualState("closed");
+    });
+
+    exitTimerRef.current = setTimeout(() => {
+      if (gen !== transitionGenRef.current) return;
+      finishExit();
+    }, TRANSITION_MS + 50);
+
+    return () => {
+      transitionGenRef.current += 1;
+      cancelAnimationFrame(frame);
+      clearExitTimer();
+    };
+  }, [isOpen, shouldRender, finishExit]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -100,14 +170,28 @@ const Root = ({
     };
   }, [isOpen]);
 
+  const handleContentTransitionEnd = useCallback(
+    (event: React.TransitionEvent<HTMLDivElement>) => {
+      if (event.target !== event.currentTarget) return;
+      if (event.propertyName !== "opacity") return;
+      if (isOpen) return;
+
+      finishExit();
+    },
+    [isOpen, finishExit]
+  );
+
   const value = useMemo(
     () => ({
       isOpen,
+      shouldRender,
+      visualState,
       setIsOpen,
+      onContentTransitionEnd: handleContentTransitionEnd,
       triggerRef,
       contentRef,
     }),
-    [isOpen]
+    [isOpen, shouldRender, visualState, handleContentTransitionEnd]
   );
 
   return (
@@ -129,7 +213,7 @@ const Trigger = ({ children }: TriggerProps) => {
   }
 
   const handleClick = (event: MouseEvent<HTMLElement>) => {
-    children.props.onClick?.(event);
+    (children.props as { onClick?: (e: MouseEvent<HTMLElement>) => void }).onClick?.(event);
 
     if (event.defaultPrevented) return;
 
@@ -141,7 +225,7 @@ const Trigger = ({ children }: TriggerProps) => {
     onClick: handleClick,
     "aria-haspopup": "dialog",
     "aria-expanded": isOpen,
-  });
+  } as Record<string, unknown>);
 };
 
 interface ContentProps extends HTMLAttributes<HTMLDivElement> {
@@ -155,25 +239,31 @@ const Content = ({
   className,
   width,
   style,
+  onTransitionEnd,
   ...props
 }: ContentProps) => {
-  const { isOpen, contentRef } = useModalContext();
+  const { shouldRender, visualState, contentRef, onContentTransitionEnd } =
+    useModalContext();
 
-  if (!isOpen) return null;
+  if (!shouldRender) return null;
 
   return createPortal(
-    <div className={classes.modalOverlay}>
+    <div className={classes.modalOverlay} data-state={visualState}>
       <div
         ref={contentRef}
         role="dialog"
         aria-modal="true"
-        data-state={isOpen ? "open" : "closed"}
+        data-state={visualState}
         className={`${classes.modal} ${className || ""}`}
         style={{
           width,
           ...style,
         }}
         onClick={(e) => e.stopPropagation()}
+        onTransitionEnd={(event) => {
+          onContentTransitionEnd(event);
+          onTransitionEnd?.(event);
+        }}
         {...props}
       >
         {children}
@@ -190,7 +280,7 @@ interface HeaderProps extends HTMLAttributes<HTMLDivElement> {
 const Header = ({ children, className, ...props }: HeaderProps) => {
   return (
     <div className={`${classes.header} ${className || ""}`} {...props}>
-      {children}
+      <Text variant="label-md">{children}</Text>
       <Close />
     </div>
   );
