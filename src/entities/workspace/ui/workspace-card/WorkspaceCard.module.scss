@@ -20,6 +20,7 @@
       .logo {
         max-width: 2.5rem;
         max-height: 2.5rem;
+        border-radius: 8px;
       }
     }
 
@@ -45,20 +46,22 @@
 
   .projects {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     gap: 2rem;
     flex: 1;
+    flex-wrap: wrap;
 
     .addProject,
     .skeletonAddProject {
       display: flex;
       flex-direction: column;
-      width: clamp(280px, 30vw, 405px);
-      height: 100%;
+      width: clamp(220px, 30vw, 405px);
+      align-self: stretch;
+      min-height: 220px;
     }
 
     .skeletonAddProject {
-      min-height: 212px;
+      align-self: stretch;
     }
 
     .emptyWorkspace {

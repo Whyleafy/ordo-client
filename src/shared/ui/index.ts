@@ -5,6 +5,8 @@ export type { TextVariant } from "./text";
 export { Badge } from "./badge";
 export { Button } from "./button";
 export { Input } from "./input";
+export { InputFile } from "./input-file";
+export type { InputFileProps } from "./input-file";
 export { Modal } from "./modal";
 export { Checkbox } from "./checkbox";
 export { SidebarCollapse } from "./sidebar-collapse";

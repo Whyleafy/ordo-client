@@ -22,17 +22,7 @@ export const CreateProjectModal: React.FC<Props> = ({ className }) => {
         </Button>
       </Modal.Trigger>
 
-      <Modal.Content>
-        <Modal.Header>
-          <h2>Создание проекта</h2>
-        </Modal.Header>
-
-        <div className={classes.content}>Это вы типа проект добавили</div>
-
-        <Modal.Footer>
-          <Modal.Close>Закрыть</Modal.Close>
-        </Modal.Footer>
-      </Modal.Content>
+      <Modal.Content>l</Modal.Content>
     </Modal.Root>
   );
 };

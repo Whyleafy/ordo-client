@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { WorkspaceCard } from "@/entities";
-import { useWorkspaces } from "@/features/workspace";
+import { CreateWorkspaceModal, useWorkspaces } from "@/features/workspace";
 import { Button, DashedCard } from "@/shared/ui";
 
 import classes from "./WorkspaceBoard.module.scss";
@@ -43,6 +43,7 @@ export const WorkspaceBoard = () => {
           <Button variant="tertiary">Создайте!</Button>
         </DashedCard>
       )}
+      <CreateWorkspaceModal />
     </div>
   );
 };

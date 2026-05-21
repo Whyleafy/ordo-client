@@ -6,9 +6,6 @@ import { getNewTokens } from "@/features/auth";
 
 const options: CreateAxiosDefaults = {
   baseURL: process.env.NEXT_PUBLIC_BASE_URL,
-  headers: {
-    "Content-Type": "application/json",
-  },
   withCredentials: true,
 };
 
@@ -47,7 +44,7 @@ axiosWithAuth.interceptors.response.use(
     }
 
     throw error;
-  },
+  }
 );
 
 export { axiosClassic, axiosWithAuth };

@@ -54,7 +54,6 @@ const LoginForm = (): JSX.Element => {
       <Button
         className={classes.button}
         textVariant="body-sm"
-        disabled={!agree}
         fullWidth
         size="large"
         type="submit"

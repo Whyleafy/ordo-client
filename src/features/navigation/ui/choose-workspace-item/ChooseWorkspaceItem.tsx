@@ -29,6 +29,7 @@ export const ChooseWorkspaceItem: React.FC<Props> = ({
           height={20}
           src={`${process.env.NEXT_PUBLIC_BASE_URL}${imageUrl}`}
           alt={name}
+          className={classes.image}
         />
       )}
       <SidebarCollapse collapsed={!isSidebarOpen}>

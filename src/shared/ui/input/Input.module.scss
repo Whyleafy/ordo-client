@@ -9,6 +9,7 @@
   --pad-x: 16px;
   --icon-size: 24px;
   --icon-gap: 8px;
+  margin-bottom: 8px;
 
   --start-offset: calc(
     var(--pad-x) + (var(--has-start, 0) * (var(--icon-size) + var(--icon-gap)))
