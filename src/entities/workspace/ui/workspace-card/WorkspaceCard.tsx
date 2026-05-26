@@ -84,11 +84,13 @@ export const WorkspaceCard: FC<WorkspaceCardProps> = (props) => {
           className={clsx(classes.name, classes.workspaceLink)}
         >
           {imageUrl && (
-            <img
-              className={classes.logo}
-              src={`${process.env.NEXT_PUBLIC_BASE_URL}${imageUrl}`}
-              alt=""
-            />
+            <div className={classes.logoWrapper}>
+              <img
+                className={classes.logo}
+                src={`${process.env.NEXT_PUBLIC_BASE_URL}${imageUrl}`}
+                alt=""
+              />
+            </div>
           )}
           <Text variant="label-md">{name}</Text>
         </Link>

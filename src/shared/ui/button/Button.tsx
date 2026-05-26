@@ -55,7 +55,7 @@ export const Button = ({
       }
     )}
   >
-    {loading ? (
+    {/* {loading ? (
       <svg className={classes.icon} viewBox="0 0 50 50">
         <circle
           cx="25"
@@ -87,7 +87,7 @@ export const Button = ({
           />
         </circle>
       </svg>
-    ) : null}
+    ) : null} */}
     <>
       {leadingIcon && (
         <span className={classes.iconWrapper}>{leadingIcon}</span>
@@ -101,4 +101,3 @@ export const Button = ({
     </>
   </button>
 );
-

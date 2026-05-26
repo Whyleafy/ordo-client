@@ -64,7 +64,11 @@ export const ProjectsNav = ({ className, isSidebarOpen }: ProjectsNavProps) => {
             [classes.activeIcon]: isOverviewActive,
           })}
         >
-          {isOverviewActive ? <OverviewFilled /> : <Overview />}
+          {isOverviewActive ? (
+            <OverviewFilled />
+          ) : (
+            <Overview width={16} height={16} />
+          )}
         </div>
 
         <SidebarCollapse collapsed={!isSidebarOpen}>
