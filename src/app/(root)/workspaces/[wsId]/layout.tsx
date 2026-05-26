@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from "react";
+import { type JSX, type ReactNode } from "react";
 
 import classes from "./layout.module.scss";
 import { Sidebar, TopBar } from "@/widgets";

@@ -1,27 +1,19 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Button, Skeleton, Text } from "@/shared/ui";
+import { Button, Text } from "@/shared/ui";
 
 import classes from "./UserProfile.module.scss";
 import Bell from "../../../../../public/icons/bell.svg";
 import Settings from "../../../../../public/icons/settings.svg";
 import { meQueryOptions } from "@/features/auth/session";
+import { UserProfileSkeleton } from "./UserProfile.skeleton";
 
 export const UserProfile = () => {
   const { data, isLoading } = useQuery(meQueryOptions);
+
+  if (isLoading) return <UserProfileSkeleton />;
   const user = data?.user;
-
-  if (isLoading) {
-    return (
-      <div className={classes.profile}>
-        <Skeleton height={46} width={140} />
-        <Skeleton height={46} width={46} />
-        <Skeleton height={46} width={46} />
-      </div>
-    );
-  }
-
   return (
     <div className={classes.profile}>
       {user?.avatarUrl && (

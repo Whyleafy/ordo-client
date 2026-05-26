@@ -7,12 +7,10 @@ import { Button, DashedCard } from "@/shared/ui";
 
 import classes from "./WorkspaceBoard.module.scss";
 
-const WORKSPACE_SKELETON_COUNT = 2;
-
 export const WorkspaceBoard = () => {
-  const { data, isLoading } = useWorkspaces();
+  const { data } = useWorkspaces();
 
-  const isEmpty = !isLoading && (data?.length ?? 0) === 0;
+  const isEmpty = (data?.length ?? 0) === 0;
   const hasWorkspaces = (data?.length ?? 0) > 0;
 
   return (
@@ -21,11 +19,6 @@ export const WorkspaceBoard = () => {
         [classes.empty]: isEmpty,
       })}
     >
-      {isLoading &&
-        Array.from({ length: WORKSPACE_SKELETON_COUNT }).map((_, index) => (
-          <WorkspaceCard key={index} isLoading />
-        ))}
-
       {hasWorkspaces &&
         data?.map((workspace) => (
           <WorkspaceCard

@@ -1,6 +1,7 @@
 .sidebar {
   --sidebar-width: 280px;
   --sidebar-transition: 0.3s ease-in-out;
+  padding-top: 16px;
 
   width: var(--sidebar-width);
   display: flex;

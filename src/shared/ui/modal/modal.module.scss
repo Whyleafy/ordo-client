@@ -4,8 +4,6 @@ $transition-easing: ease;
 .modalOverlay {
   position: fixed;
   overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  pointer-events: none;
   inset: 0;
   background: rgba(0, 0, 0, 0.6);
 

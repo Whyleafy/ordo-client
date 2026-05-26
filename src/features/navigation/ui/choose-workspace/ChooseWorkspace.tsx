@@ -8,7 +8,7 @@ import { useRouter, useParams } from "next/navigation";
 
 import classes from "./ChooseWorkspace.module.scss";
 import { ChooseWorkspaceItem } from "../choose-workspace-item";
-import { useWorkspaces } from "@/features/workspace";
+import { useWorkspacesSecond } from "@/features/workspace";
 import { routes } from "@/shared/lib/routes";
 
 import Arrow from "../../../../../public/icons/arrow-down.svg";
@@ -28,7 +28,7 @@ export const ChooseWorkspace = ({ isSidebarOpen }: Props) => {
   const router = useRouter();
   const { wsId } = useParams<{ wsId: string }>();
 
-  const { data: workspaces, isLoading } = useWorkspaces();
+  const { data: workspaces, isLoading } = useWorkspacesSecond();
 
   const currentWorkspace = workspaces?.find(
     (ws) => String(ws.id) === String(wsId)

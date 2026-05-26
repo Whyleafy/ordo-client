@@ -1,1 +1,1 @@
-export { useWorkspaces } from "./model/useWorkspaces";
+export { useWorkspaces, useWorkspacesSecond } from "./model/useWorkspaces";

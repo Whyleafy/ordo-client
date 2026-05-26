@@ -1,14 +1,16 @@
 import classes from "./WorkspaceHeader.module.scss";
 import Logo from "../../../../public/icons/ordo-logo.svg";
-import { UserProfile } from "@/entities/user";
-import { Button } from "@/shared/ui";
+import { UserProfile, UserProfileSkeleton } from "@/entities/user";
+import { Suspense } from "react";
 
 export const WorkspaceHeader = () => {
   return (
     <header className={classes.header}>
       <Logo width={120} height={42} />
       <div className={classes.userActions}>
-        <UserProfile />
+        <Suspense fallback={<UserProfileSkeleton />}>
+          <UserProfile />
+        </Suspense>
       </div>
     </header>
   );
