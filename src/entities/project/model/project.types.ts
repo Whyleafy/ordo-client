@@ -1,3 +1,9 @@
+export interface BoardPreviewDTO {
+  id: string;
+  name: string;
+  isDefault: boolean;
+}
+
 export interface PreviewProjectDTO {
   id: string;
   name: string;
@@ -8,6 +14,7 @@ export interface PreviewProjectDTO {
   completedTaskCount: number;
   isStarred: boolean;
   memberAvatars: string[];
+  boardsPreview: BoardPreviewDTO[];
 }
 
 export enum Colors {

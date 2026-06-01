@@ -119,6 +119,7 @@ export const WorkspaceCard: FC<WorkspaceCardProps> = (props) => {
           <>
             {projects.slice(0, 2).map((project) => (
               <ProjectCard
+                boardsPreview={project.boardsPreview}
                 key={project.id}
                 workspaceId={id}
                 memberCount={project.memberCount}

@@ -21,9 +21,10 @@ const SEGMENT_LABELS = {
 
 export function useBreadcrumbItems(): BreadcrumbItem[] {
   const pathname = usePathname();
-  const { wsId, projectId } = useParams<{
+  const { wsId, projectId, boardId } = useParams<{
     wsId?: string;
     projectId?: string;
+    boardId?: string;
   }>();
   const breadcrumbContext = useContext(BreadcrumbContext);
   const labelOverrides = breadcrumbContext?.overrides ?? [];
@@ -50,15 +51,21 @@ export function useBreadcrumbItems(): BreadcrumbItem[] {
         label: SEGMENT_LABELS.projects,
         href: routes.workspaceOverview(wsId),
       });
-      const isBoardsPage = pathname.endsWith("/boards");
+      const isBoardsPage = pathname.includes("/boards");
+      const boardsPreview = project?.boardsPreview ?? [];
+      const activeBoard = boardId
+        ? boardsPreview.find((board) => String(board.id) === String(boardId))
+        : undefined;
 
       items.push({
         label: project?.name ?? projectId,
-        href: isBoardsPage ? undefined : routes.projectBoards(wsId, projectId),
+        href: undefined,
       });
 
       if (isBoardsPage) {
-        items.push({ label: SEGMENT_LABELS.boards });
+        items.push({
+          label: activeBoard?.name ?? SEGMENT_LABELS.boards,
+        });
       }
 
       return applyLabelOverrides(items, labelOverrides);
@@ -80,7 +87,7 @@ export function useBreadcrumbItems(): BreadcrumbItem[] {
     });
 
     return applyLabelOverrides(items, labelOverrides);
-  }, [pathname, wsId, projectId, workspace, labelOverrides]);
+  }, [boardId, pathname, wsId, projectId, workspace, labelOverrides]);
 }
 
 function applyLabelOverrides(

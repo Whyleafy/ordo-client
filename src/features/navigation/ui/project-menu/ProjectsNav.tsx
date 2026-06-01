@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 
 import { useWorkspaces } from "@/features/workspace";
+import { getProjectBoardHref } from "@/shared/lib/boards";
 import { routes } from "@/shared/lib/routes";
 import { SidebarCollapse, Text } from "@/shared/ui";
 
@@ -39,13 +40,19 @@ export const ProjectsNav = ({ className, isSidebarOpen }: ProjectsNavProps) => {
   const overviewHref = routes.workspaceOverview(wsId);
 
   const mappedProjects = projects.map((project) => {
-    const href = routes.projectBoards(wsId, project.id);
+    const href = getProjectBoardHref(
+      wsId,
+      project.id,
+      project.boardsPreview ?? [],
+    );
 
     return {
       id: String(project.id),
       name: project.name,
       href,
-      isActive: pathname === href || projectId === project.id,
+      isActive:
+        projectId === String(project.id) ||
+        pathname.startsWith(`/workspaces/${wsId}/projects/${project.id}`),
     };
   });
 

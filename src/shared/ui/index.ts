@@ -8,5 +8,6 @@ export { Input } from "./input";
 export { InputFile } from "./input-file";
 export type { InputFileProps } from "./input-file";
 export { Modal } from "./modal";
+export { Reveal } from "./reveal";
 export { Checkbox } from "./checkbox";
 export { SidebarCollapse } from "./sidebar-collapse";

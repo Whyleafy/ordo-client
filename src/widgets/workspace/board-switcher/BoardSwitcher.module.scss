@@ -1,0 +1,64 @@
+.switcher {
+  padding: 0 16px;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  padding: 12px 0 10px;
+  text-decoration: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 0 0 0 0;
+    background: transparent;
+  }
+
+  &.active::after {
+    background: var(--primary-500);
+  }
+}
+
+.label {
+  color: var(--neutral-700);
+  white-space: nowrap;
+}
+
+.labelActive {
+  color: var(--primary-500);
+}
+
+.addButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 0 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.addIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--primary-500);
+}
+
+.addLabel {
+  color: var(--primary-500);
+  white-space: nowrap;
+}

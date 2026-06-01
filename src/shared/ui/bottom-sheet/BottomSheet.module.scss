@@ -26,16 +26,17 @@
   inset: auto 0 0;
   max-height: 90vh;
   min-height: 90vh;
-  display: none;
+  display: flex; // изменим: всегда flex, скрываем через transform
   flex-direction: column;
   will-change: transform;
   z-index: 2;
   transition: transform var(--transition-duration)
     cubic-bezier(0.32, 0.72, 0, 1);
   transform: translateY(calc(100% - var(--translate, 0) * 1px));
+  pointer-events: none; // чтобы не перехватывать клик, если скрыто
 
   &.open {
-    display: flex;
+    pointer-events: auto;
   }
 
   &.dragging {
@@ -44,15 +45,16 @@
 
   &::before {
     content: "";
+    position: absolute;
     top: 0;
+    left: 0;
     width: 100%;
-    height: 200vh;
+    height: 100%;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
-    position: absolute;
+    background: var(--neutral-0, white);
+    box-shadow: 0 -8px 24px var(--neutral-600, rgba(0, 0, 0, 0.1));
     z-index: -1;
-    background: var(--neutral-25);
-    box-shadow: 0 -8px 24px var(--neutral-600);
   }
 }
 
@@ -72,10 +74,24 @@
   width: 40px;
   height: 4px;
   border-radius: 2px;
-  background: var(--neutral-600);
+  background: var(--neutral-600, #ccc);
+}
+
+.top {
+  padding: 0 16px;
+}
+
+.heading {
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  margin-top: 4px;
+  color: var(--neutral-600, #666);
 }
 
 .content {
+  padding: 16px;
   flex: 1;
   overflow: auto;
 }
