@@ -7,8 +7,10 @@ import { Button, DashedCard } from "@/shared/ui";
 
 import classes from "./WorkspaceBoard.module.scss";
 
+const WORKSPACE_SKELETON_COUNT = 2;
+
 export const WorkspaceBoard = () => {
-  const { data } = useWorkspaces();
+  const { data, isLoading } = useWorkspaces();
 
   const isEmpty = (data?.length ?? 0) === 0;
   const hasWorkspaces = (data?.length ?? 0) > 0;
@@ -16,9 +18,14 @@ export const WorkspaceBoard = () => {
   return (
     <div
       className={clsx(classes.workspace, {
-        [classes.empty]: isEmpty,
+        [classes.empty]: !isLoading && isEmpty,
       })}
     >
+      {isLoading &&
+        Array.from({ length: WORKSPACE_SKELETON_COUNT }).map((_, index) => (
+          <WorkspaceCard key={index} isLoading />
+        ))}
+
       {hasWorkspaces &&
         data?.map((workspace) => (
           <WorkspaceCard
@@ -30,7 +37,7 @@ export const WorkspaceBoard = () => {
           />
         ))}
 
-      {isEmpty && (
+      {!isLoading && isEmpty && (
         <DashedCard className={classes.card}>
           Вы пока не создали ни одной рабочей области,{" "}
           <Button variant="tertiary">Создайте!</Button>

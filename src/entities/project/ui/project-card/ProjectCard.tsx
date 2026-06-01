@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { MouseEvent } from "react";
 
 import type { PreviewProjectDTO } from "@/entities/project";
-import { routes } from "@/shared/lib/routes";
+import { getProjectBoardHref } from "@/shared/lib/boards";
 import { Button, Skeleton, Text } from "@/shared/ui";
 
 import Ellipsis from "../../../../../public/icons/ellipsis.svg";
@@ -66,6 +66,7 @@ export const ProjectCard = (props: ProjectCardProps) => {
     memberAvatars,
     color,
     workspaceId,
+    boardsPreview,
   } = props;
 
   const cardBody = (
@@ -131,7 +132,7 @@ export const ProjectCard = (props: ProjectCardProps) => {
   if (workspaceId) {
     return (
       <Link
-        href={routes.projectBoards(workspaceId, id)}
+        href={getProjectBoardHref(workspaceId, id, boardsPreview ?? [])}
         className={clsx(classes.project, classes.projectLink, className)}
       >
         {cardBody}

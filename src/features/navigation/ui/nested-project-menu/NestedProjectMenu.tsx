@@ -98,8 +98,8 @@ export const NestedProjectMenu: React.FC<Props> = ({
   if (isLoading) {
     return (
       <nav className={clsx(classes.nav, className)}>
-        {Array.from({ length: NAV_SKELETON_COUNT }).map((_, index) => (
-          <Skeleton key={index} className={classes.skeleton} height={20} />
+        {Array.from({ length: 1 }).map((_, index) => (
+          <Skeleton key={index} className={classes.skeleton} height={40} />
         ))}
       </nav>
     );

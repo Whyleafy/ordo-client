@@ -6,6 +6,7 @@ import { Button, Modal } from "@/shared/ui";
 
 import CreateWorkspaceForm from "./CreateWorkspaceForm";
 import classes from "./CreateWorkspaceModal.module.scss";
+import { ResponsiveModal } from "@/shared/ui/responsive-modal/ResponsiveModal";
 
 type CreateWorkspaceModalProps = {
   className?: string;
@@ -17,23 +18,17 @@ export const CreateWorkspaceModal = ({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <Modal.Root
-      className={className}
-      open={isOpen}
-      onOpenChange={setIsOpen}
-    >
-      <Modal.Trigger>
-        <Button textVariant="body-sm" size="medium">
-          + Создать рабочую область
-        </Button>
-      </Modal.Trigger>
-
-      <Modal.Content className={classes.content}>
-        <Modal.Header>Создать новую рабочую область</Modal.Header>
+    <div>
+      <Button
+        onClick={() => setIsOpen(!isOpen)}
+        textVariant="body-sm"
+        size="medium"
+      >
+        + Создать рабочую область
+      </Button>
+      <ResponsiveModal open={isOpen} onOpenChange={setIsOpen}>
         <CreateWorkspaceForm onSuccess={() => setIsOpen(false)} />
-      </Modal.Content>
-    </Modal.Root>
+      </ResponsiveModal>
+    </div>
   );
 };
-
-export default CreateWorkspaceModal;

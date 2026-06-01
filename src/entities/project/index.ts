@@ -1,2 +1,5 @@
 export { ProjectCard } from "./ui/project-card";
-export type { PreviewProjectDTO } from "./model/project.types";
+export type {
+  BoardPreviewDTO,
+  PreviewProjectDTO,
+} from "./model/project.types";

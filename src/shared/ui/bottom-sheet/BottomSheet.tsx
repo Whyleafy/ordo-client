@@ -1,13 +1,21 @@
+"use client";
+
 import { clsx } from "clsx";
 import React, { useRef } from "react";
+import { createPortal } from "react-dom";
+import X from "../../../../public/icons/x.svg";
 
-import { useEventListener, useResize } from "@/shared/hooks";
+import useEventListener from "@/shared/hooks/use-event-listener";
+import useResize from "@/shared/hooks/use-resize";
 
 import classes from "./BottomSheet.module.scss";
+import { Text } from "@/shared/ui";
 
 export interface BottomSheetProps {
   open: boolean;
   onClose: () => void;
+  title?: string;
+  subtitle?: string;
   className?: string;
   children: React.ReactNode;
 }
@@ -15,6 +23,8 @@ export interface BottomSheetProps {
 export const BottomSheet: React.FC<BottomSheetProps> = ({
   open,
   onClose,
+  title,
+  subtitle,
   className,
   children,
 }) => {
@@ -68,7 +78,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
 
       headerRef.current?.setPointerCapture?.(e.pointerId);
     },
-    headerRef.current!,
+    headerRef.current!
   );
 
   useEventListener(
@@ -86,7 +96,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
 
       setTranslateVar(Math.round(next));
     },
-    window,
+    window
   );
 
   useEventListener(
@@ -108,7 +118,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
         setTranslateVar(height);
       }
     },
-    window,
+    window
   );
 
   useEventListener(
@@ -120,7 +130,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
       sheetRef.current?.classList.remove(classes.dragging);
       headerRef.current?.releasePointerCapture?.(e.pointerId);
     },
-    window,
+    window
   );
 
   const smoothClose = () => {
@@ -130,7 +140,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
       if (e.propertyName === "transform") {
         sheetRef.current?.removeEventListener(
           "transitionend",
-          handleTransitionEnd,
+          handleTransitionEnd
         );
         onClose();
       }
@@ -147,10 +157,14 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
         smoothClose();
       }
     },
-    window,
+    window
   );
 
-  return (
+  if (!open) {
+    return null;
+  }
+
+  return createPortal(
     <div ref={wrapperRef} className={classes.wrapper}>
       <div
         className={clsx(classes.overlay, {
@@ -163,12 +177,24 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
         className={clsx(classes.sheet, className, {
           [classes.open]: open,
         })}
+        onClick={(e) => e.stopPropagation()}
       >
         <div ref={headerRef} className={classes.header}>
           <div className={classes.grabber} />
         </div>
+        <div className={classes.top}>
+          <div className={classes.heading}>
+            {title && <Text variant={"title-lg"}>{title}</Text>}
+            {subtitle && (
+              <Text variant={"title-sm"} className={classes.subtitle}>
+                {subtitle}
+              </Text>
+            )}
+          </div>
+        </div>
         <div className={classes.content}>{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

@@ -1,7 +1,7 @@
 .hero {
   display: grid;
   grid-template-columns: 37.8125rem 1fr;
-  padding: 4.625rem 0 4.625rem 5rem;
+  padding: 4.65rem 5rem 4.625rem 5rem;
   background:
     url("/icons/wave.svg") bottom no-repeat,
     linear-gradient(180deg, rgba(250, 251, 251, 0%) 0%, #f8fbff 100%);
@@ -39,31 +39,43 @@
 }
 
 .brands {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   background-color: var(--primary-50);
-  padding-inline: 5rem;
-  max-width: 100%;
-  overflow-x: hidden;
+  padding: 3rem 0;
+  overflow: hidden;
 
   .content {
-    padding-block: 2rem;
-    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
     .brandTitle {
       margin-bottom: 2.5rem;
-      text-align: center;
+    }
+
+    .marqueeContainer {
+      width: 100%;
+      overflow: hidden;
+      display: flex;
     }
 
     .brandsIcons {
-      max-height: 2rem;
       display: flex;
       flex-direction: row;
-      justify-content: space-between;
       align-items: center;
       gap: 7.25rem;
+      animation: marquee 30s linear infinite;
+      div {
+        flex-shrink: 0;
+      }
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
     }
   }
 }
@@ -90,20 +102,22 @@
     grid-template-columns: repeat(auto-fit, minmax(250px, 410px));
     gap: 24px;
     justify-content: center;
-    align-content: center;
+    align-items: stretch;
     width: 100%;
 
     .card {
       display: flex;
       flex-direction: column;
       align-items: center;
-      max-width: 410px;
+      // justify-content: space-around;
       text-align: center;
       border-radius: 1rem;
       box-shadow: 2px 2px 7px 0px rgba(65, 74, 83, 8%);
       padding: 2rem;
+      height: 100%;
 
       .iconWrapper {
+        flex-shrink: 0;
         padding: 0.5rem;
         background-color: var(--primary-500);
         border-radius: 8px;
@@ -115,10 +129,14 @@
 
       .cardTitle {
         color: var(--neutral-700);
+        margin-bottom: 0.5rem;
       }
 
       .cardDescription {
         color: var(--neutral-500);
+        display: flex;
+        align-items: center; // Если текст маленький, можно выровнять его по центру
+        justify-content: center;
       }
     }
   }
@@ -131,27 +149,142 @@
   padding: 5rem;
   align-items: center;
 
-  .imageWrapper {
-    position: relative;
-    width: 100%;
-    height: 678px;
-    border-radius: 16px;
-    overflow: hidden;
-    transition: all 0.2s ease-in-out;
-
-    .image {
-      object-fit: cover;
-    }
-
-    &:hover {
-      transform: scale(1.02);
-    }
+  .content {
+    display: flex;
+    flex-direction: column;
+    max-width: 32.25rem;
+    gap: 1.5rem;
   }
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  transition: transform 0.3s ease-in-out;
+
+  .image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  &:hover {
+    transform: scale(1.02);
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 71px;
+  padding: 5rem;
+  align-items: center;
 
   .content {
     display: flex;
     flex-direction: column;
     max-width: 32.25rem;
     gap: 1.5rem;
+  }
+
+  .info {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .statsImage {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease-in-out;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -100px;
+      z-index: 0;
+      pointer-events: none;
+
+      background:
+        radial-gradient(
+          circle at 30% 40%,
+          rgba(0, 212, 255, 0.25) 0%,
+          transparent 45%
+        ),
+        radial-gradient(
+          circle at 70% 30%,
+          rgba(120, 119, 255, 0.2) 0%,
+          transparent 50%
+        ),
+        radial-gradient(
+          circle at 50% 70%,
+          rgba(56, 189, 248, 0.15) 0%,
+          transparent 45%
+        );
+
+      filter: blur(100px);
+      transform: scale(1.1);
+    }
+
+    & > div {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    img {
+      position: relative;
+      z-index: 2;
+      max-width: 90%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    &:hover {
+      transform: scale(1.02);
+    }
+  }
+}
+
+.integration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12rem 17.5625rem;
+  position: relative;
+
+  .first {
+    color: var(--primary-500);
+    margin-bottom: 0.5rem;
+  }
+
+  .second {
+    color: var(--neutral-950);
+    margin-bottom: 0.5rem;
+  }
+
+  .third {
+    color: var(--neutral-600);
+  }
+
+  .integrationImage {
+    position: absolute;
+    max-width: 900px;
+    height: 650px;
+    z-index: -1;
   }
 }
