@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 
 import { Button, Modal } from "@/shared/ui";
 
@@ -9,22 +9,28 @@ import classes from "./CreateWorkspaceModal.module.scss";
 import { ResponsiveModal } from "@/shared/ui/responsive-modal/ResponsiveModal";
 
 type CreateWorkspaceModalProps = {
-  className?: string;
+  children: ReactNode;
+  leadingIcon?: ReactNode;
+  trailingIcon?: ReactNode;
 };
 
 export const CreateWorkspaceModal = ({
-  className,
+  children,
+  leadingIcon,
+  trailingIcon,
 }: CreateWorkspaceModalProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div>
       <Button
+        leadingIcon={leadingIcon}
+        trailingIcon={trailingIcon}
         onClick={() => setIsOpen(!isOpen)}
         textVariant="body-sm"
         size="medium"
       >
-        + Создать рабочую область
+        {children}
       </Button>
       <ResponsiveModal open={isOpen} onOpenChange={setIsOpen}>
         <CreateWorkspaceForm onSuccess={() => setIsOpen(false)} />

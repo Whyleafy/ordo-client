@@ -43,7 +43,7 @@ export const ProjectsNav = ({ className, isSidebarOpen }: ProjectsNavProps) => {
     const href = getProjectBoardHref(
       wsId,
       project.id,
-      project.boardsPreview ?? [],
+      project.boardsPreview ?? []
     );
 
     return {
@@ -86,6 +86,7 @@ export const ProjectsNav = ({ className, isSidebarOpen }: ProjectsNavProps) => {
       <NestedProjectMenu
         isSidebarOpen={isSidebarOpen}
         isOpen={open}
+        wsId={wsId}
         onToggle={() => setIsOpen((prev) => !prev)}
         isLoading={isLoading && !workspace}
         projects={mappedProjects}

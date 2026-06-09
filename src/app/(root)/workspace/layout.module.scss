@@ -1,5 +1,5 @@
 .wrapper {
-  padding-inline: 5rem;
+  padding-inline: clamp(16px, 5vw, 80px);
   padding-block: 1.5rem;
   min-height: 100%;
 }

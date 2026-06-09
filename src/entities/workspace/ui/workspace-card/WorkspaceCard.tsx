@@ -12,6 +12,8 @@ import Plus from "../../../../../public/icons/plus.svg";
 import Settings from "../../../../../public/icons/settings.svg";
 
 import classes from "./WorkspaceCard.module.scss";
+import { CreateProjectModal } from "@/features";
+import { RouteButton } from "./RouteButton";
 
 type WorkspaceCardLoadingProps = {
   isLoading: true;
@@ -135,17 +137,30 @@ export const WorkspaceCard: FC<WorkspaceCardProps> = (props) => {
             ))}
 
             <DashedCard className={classes.addProject}>
-              <Plus width={40} height={40} />
-              <Text variant="body-sm">Добавить новый проект</Text>
+              <div>
+                <Plus width={40} height={40} />
+              </div>
+              <CreateProjectModal
+                wsId={id}
+                buttonVariant="neutral-text"
+                buttonTextVariant="body-sm"
+              >
+                Добавить новый проект
+              </CreateProjectModal>
             </DashedCard>
           </>
         ) : (
           <DashedCard className={classes.emptyWorkspace}>
             Вы пока не создали ни одного проекта,{" "}
-            <Button variant="tertiary">Создайте!</Button>
+            <CreateProjectModal wsId={id}>создайте!</CreateProjectModal>
           </DashedCard>
         )}
       </div>
+      {projects.length > 2 && (
+        <div className={classes.seeAll}>
+          <RouteButton wsId={id} />
+        </div>
+      )}
     </div>
   );
 };

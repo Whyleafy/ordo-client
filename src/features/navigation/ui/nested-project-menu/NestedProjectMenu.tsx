@@ -21,6 +21,7 @@ interface ProjectItem {
   name: string;
   href: string;
   isActive: boolean;
+  wsId?: string;
 }
 
 interface Props {
@@ -30,6 +31,7 @@ interface Props {
   onToggle: () => void;
   projects: ProjectItem[];
   isSidebarOpen: boolean;
+  wsId: string;
 }
 
 export const NestedProjectMenu: React.FC<Props> = ({
@@ -39,6 +41,7 @@ export const NestedProjectMenu: React.FC<Props> = ({
   onToggle,
   projects,
   isSidebarOpen,
+  wsId,
 }) => {
   const ref = useRef<HTMLElement>(null);
   const hasActiveProject = projects.some((project) => project.isActive);
@@ -89,8 +92,12 @@ export const NestedProjectMenu: React.FC<Props> = ({
         })}
       >
         <CreateProjectModal
+          wsId={wsId}
+          buttonTextVariant="body-xs"
           className={isPopover ? classes.createButton : undefined}
-        />
+        >
+          + Добавить проект
+        </CreateProjectModal>
       </div>
     </>
   );
