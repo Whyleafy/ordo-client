@@ -1,2 +1,2 @@
-export { default as useEventListener } from "./use-event-listener";
-export { default as useResize } from "./use-resize";
+export { default as useEventListener } from "./useEventListener";
+export { default as useResize } from "./useResize";

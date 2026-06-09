@@ -1,1 +1,1 @@
-export { CreateProjectModal } from "./ui/create-project-modal";
+export { CreateProjectModal } from "./ui/modal";

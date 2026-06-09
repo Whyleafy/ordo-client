@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { WorkspaceCard } from "@/entities";
 import { CreateWorkspaceModal, useWorkspaces } from "@/features/workspace";
 import { Button, DashedCard } from "@/shared/ui";
+import Plus from "../../../../public/icons/plus.svg";
 
 import classes from "./WorkspaceBoard.module.scss";
 
@@ -43,7 +44,9 @@ export const WorkspaceBoard = () => {
           <Button variant="tertiary">Создайте!</Button>
         </DashedCard>
       )}
-      <CreateWorkspaceModal />
+      <CreateWorkspaceModal leadingIcon={<Plus width={20} height={20} />}>
+        Добавить рабочую область
+      </CreateWorkspaceModal>
     </div>
   );
 };

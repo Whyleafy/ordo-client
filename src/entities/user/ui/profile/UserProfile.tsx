@@ -8,9 +8,11 @@ import Bell from "../../../../../public/icons/bell.svg";
 import Settings from "../../../../../public/icons/settings.svg";
 import { meQueryOptions } from "@/features/auth/session";
 import { UserProfileSkeleton } from "./UserProfile.skeleton";
+import { useMedia } from "react-use";
 
 export const UserProfile = () => {
   const { data, isLoading } = useQuery(meQueryOptions);
+  const isDesktop = useMedia("(min-width: 1024px)", true);
 
   if (isLoading) return <UserProfileSkeleton />;
   const user = data?.user;
@@ -26,12 +28,12 @@ export const UserProfile = () => {
       )}
 
       <div>
-        {user?.name && (
+        {isDesktop && user?.name && (
           <Text variant="label-sm" className={classes.name}>
             {user.name}
           </Text>
         )}
-        {user?.email && (
+        {isDesktop && user?.email && (
           <Text variant="body-2xs" className={classes.email}>
             {user.email}
           </Text>

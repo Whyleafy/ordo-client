@@ -5,8 +5,8 @@ import React, { useRef } from "react";
 import { createPortal } from "react-dom";
 import X from "../../../../public/icons/x.svg";
 
-import useEventListener from "@/shared/hooks/use-event-listener";
-import useResize from "@/shared/hooks/use-resize";
+import useEventListener from "@/shared/hooks/useEventListener";
+import useResize from "@/shared/hooks/useResize";
 
 import classes from "./BottomSheet.module.scss";
 import { Text } from "@/shared/ui";
